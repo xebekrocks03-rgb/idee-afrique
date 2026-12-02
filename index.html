@@ -113,11 +113,12 @@ section h2{font-weight:600}
 .steps li::before{background:linear-gradient(135deg,#E8CB82,#C9A24A)}
 footer{background:#0A1426}
 .demobar{font-size:.85rem}
+button.nav-btn{background:none;color:#E8CB82;font:inherit;font-weight:600;cursor:pointer}
+@media print{header,footer,#space,#print-btn,.pick,.zig{display:none!important}body{background:#fff;color:#000}.prog{box-shadow:none}}
 </style>
 </head>
 <body>
 <header>
-<div class="demobar"><div class="wrap"><label class="demo"><span data-i18n="demo_role"></span> <select id="role-select"><option value="parent" data-i18n="role_parent"></option><option value="teacher" data-i18n="role_teacher"></option><option value="director" data-i18n="role_director"></option></select></label></div></div>
 <div class="wrap">
 <div class="bar">
 <a class="logo" href="#top">Idée <span>Afrique</span></a>
@@ -127,7 +128,7 @@ footer{background:#0A1426}
 <a href="#admissions" data-i18n="nav_admissions"></a>
 <a href="#news" data-i18n="nav_news"></a>
 <a href="#contact" data-i18n="nav_contact"></a>
-<a class="nav-btn" href="#connexion" data-i18n="nav_space"></a>
+<a class="nav-btn" id="space-btn" href="#connexion" data-i18n="nav_space"></a>
 <div class="lang" role="group" aria-label="Langue / Language">
 <button type="button" data-lang="fr" aria-pressed="true">FR</button>
 <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -135,11 +136,11 @@ footer{background:#0A1426}
 </nav>
 </div>
 <nav id="space" aria-label="Espace">
-<a class="nav-btn" href="#inscription" data-i18n="nav_signup"></a>
 <a class="nav-btn" href="#enfants" data-i18n="nav_kids"></a>
 <a class="nav-btn" href="#notes" data-i18n="nav_notes"></a>
 <a class="nav-btn" href="#direction" data-i18n="nav_dir"></a>
 <a class="nav-btn" href="#enseignants" data-i18n="nav_te"></a>
+<button type="button" class="nav-btn" id="lo-btn" data-i18n="logout" hidden></button>
 </nav>
 <div class="hero" id="top">
 <h1 data-i18n="hero_title"></h1>
@@ -282,10 +283,8 @@ footer{background:#0A1426}
 <p class="swap"><span data-i18n="signup_swap"></span> <a href="#connexion" data-i18n="nav_login"></a></p>
 </div>
 </div>
-<div id="enfants" class="auth" hidden>
-<div class="wrap">
-<h2 data-i18n="kid_title"></h2>
-<p class="lead" data-i18n="kid_intro"></p>
+<div id="enfants" class="auth" hidden><div class="wrap">
+<h2 data-i18n="kid_title"></h2><p class="lead" data-i18n="kid_intro"></p>
 <form id="kid-form" novalidate>
 <label><span data-i18n="f_kid_first"></span><input type="text" name="first" autocomplete="off" required></label>
 <label><span data-i18n="f_kid_last"></span><input type="text" name="last" autocomplete="off" required></label>
@@ -293,70 +292,44 @@ footer{background:#0A1426}
 <button class="btn main" type="submit" data-i18n="kid_btn"></button>
 </form>
 <p class="msg" id="kid-msg" role="status" hidden></p>
-<div id="cls-block"><h2 class="grp" data-i18n="cls_title"></h2>
-<p class="lead" data-i18n="cls_note"></p>
-<div id="classes"></div></div>
-</div>
-</div>
-<div id="notes" class="auth" hidden>
-<div class="wrap">
-<h2 data-i18n="notes_title"></h2>
-<p class="lead" data-i18n="notes_intro"></p>
+<h2 class="grp" data-i18n="my_kids"></h2><div class="grid" id="kid-list"></div>
+</div></div>
+<div id="notes" class="auth" hidden><div class="wrap">
+<h2 data-i18n="notes_title"></h2><p class="lead" data-i18n="notes_intro"></p>
 <label class="pick"><span data-i18n="f_child"></span><select id="child-select"></select></label>
 <p class="msg" id="notes-msg" role="status" hidden></p>
 <div class="grid" id="trims"></div>
-</div>
-</div>
-<div id="direction" class="auth" hidden>
-<div class="wrap">
-<h2 data-i18n="dir_title"></h2>
-<p class="lead" data-i18n="dir_intro"></p>
-<form id="pwd-form" novalidate>
-<label><span data-i18n="f_pwd_set"></span><input type="text" name="pwd" autocomplete="off" required></label>
-<button class="btn main" type="submit" data-i18n="pwd_btn"></button>
-</form>
-<p class="msg" id="pwd-msg" role="status" hidden></p>
-<form id="teacher-form" novalidate>
-<label><span data-i18n="f_t_name"></span><input type="text" name="name" autocomplete="off" required></label>
-<label><span data-i18n="f_email"></span><input type="email" name="email" autocomplete="off" required></label>
-<label><span data-i18n="f_t_pwd"></span><input type="text" name="tpwd" autocomplete="off" required></label>
-<button class="btn main" type="submit" data-i18n="t_add"></button>
-</form>
-<p class="msg" id="teacher-msg" role="status" hidden></p>
-<div style="overflow-x:auto"><table class="teachers" id="teachers"></table></div>
-<h3 class="grp" data-i18n="as_title"></h3>
-<p class="lead" data-i18n="as_note"></p>
+<p><button type="button" class="btn main" id="print-btn" data-i18n="print_btn" hidden></button></p>
+</div></div>
+<div id="direction" class="auth" hidden><div class="wrap">
+<h2 data-i18n="dir_title"></h2><p class="lead" data-i18n="dir_intro"></p>
+<p class="msg" id="dir-msg" role="status" hidden></p>
+<h3 class="grp" data-i18n="dir_pending"></h3><div id="pending"></div>
+<h3 class="grp" data-i18n="pre_list"></h3><ul id="pre-list" class="docs"></ul>
+<h3 class="grp" data-i18n="dir_accounts"></h3>
+<div style="overflow-x:auto"><table class="teachers" id="accounts"></table></div>
+<h3 class="grp" data-i18n="as_title"></h3><p class="lead" data-i18n="as_note"></p>
 <form id="as-form" novalidate>
-<label><span data-i18n="t_col"></span><select id="as-t"></select></label>
+<label><span data-i18n="as_teacher"></span><select id="as-t"></select></label>
 <label><span data-i18n="as_class"></span><select id="as-c"></select></label>
 <label id="as-s-l"><span data-i18n="as_subj"></span><select id="as-s"></select></label>
 <button class="btn main" type="submit" data-i18n="as_btn"></button>
 </form>
-<p class="msg" id="as-msg" role="status" hidden></p>
-<ul id="as-list" class="docs"></ul>
-<p class="lead" style="margin-top:1rem" data-i18n="dir_note"></p>
-</div>
-</div>
-<div id="enseignants" class="auth" hidden>
-<div class="wrap">
-<h2 data-i18n="te_title"></h2>
-<p class="lead" data-i18n="te_intro"></p>
-<form id="lock-form" novalidate>
-<label><span data-i18n="f_pwd_te"></span><input type="password" name="pwd" autocomplete="off" required></label>
-<button class="btn main" type="submit" data-i18n="te_unlock"></button>
+<p class="msg" id="as-msg" role="status" hidden></p><ul id="as-list" class="docs"></ul>
+<h3 class="grp" data-i18n="dir_validate"></h3>
+<form id="val-form" novalidate>
+<label><span data-i18n="as_class"></span><select id="val-c"></select></label>
+<label><span data-i18n="trim"></span><select id="val-t"><option>1</option><option>2</option><option>3</option></select></label>
+<button class="btn main" type="submit" data-i18n="val_btn"></button>
 </form>
-<p class="msg" id="lock-msg" role="status" hidden></p>
-<div id="te-panel" hidden>
-<form id="acct-form" novalidate>
-<label><span data-i18n="f_email"></span><input type="email" name="email" autocomplete="off" required></label>
-<label><span data-i18n="f_te_pwd"></span><input type="password" name="apwd" autocomplete="off" required></label>
-<button class="btn main" type="submit" data-i18n="te_login"></button>
-</form>
-<p class="msg" id="acct-msg" role="status" hidden></p>
+<p class="msg" id="val-msg" role="status" hidden></p>
+<h3 class="grp" data-i18n="dir_log"></h3><ul id="log-list" class="docs"></ul>
+</div></div>
+<div id="enseignants" class="auth" hidden><div class="wrap">
+<h2 data-i18n="te_title"></h2><p class="lead" data-i18n="te_intro"></p>
+<p class="msg" id="te-msg" role="status" hidden></p>
 <div id="te-work"></div>
-</div>
-</div>
-</div>
+</div></div>
 </main>
 <footer><div class="wrap foot"><span><span data-i18n="foot"></span> <a href="#legal" data-i18n="legal_link"></a></span></div></footer>
 <script>
@@ -519,35 +492,80 @@ document.querySelectorAll("[data-i18n]").forEach(function(e){e.textContent=T[l][
 document.querySelectorAll("[data-lang]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.lang===l))});
 document.title=l==="fr"?"Idée Afrique | École":"Idée Afrique | School";
 try{localStorage.setItem("lang",l)}catch(e){}
-if(typeof renderClasses==="function")renderClasses();
-if(typeof renderNotes==="function")renderNotes();
-if(typeof renderStaff==="function")renderStaff();
-if(typeof renderTeacher==="function")renderTeacher();
+if(typeof renderAll==="function")renderAll();
 }
 document.querySelectorAll("[data-lang]").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.lang)})});
-/* Service d’authentification : à brancher (Supabase, Firebase, etc.). Remplacer ces deux fonctions par les appels du service choisi. */
-var SB_URL="https://miyoxlrgsbvuuofdbncz.supabase.co",SB_KEY="sb_publishable_oE8ZVt2WU2ywYnHvwP50Vw_-FwYWlLk",session=null;
+Object.assign(T.fr,{my_kids:"Mes enfants",st_ok:"Classe",st_wait:"En attente de confirmation, classe souhaitée",notes_none:"Aucune note validée pour le moment.",print_btn:"Imprimer ou enregistrer en PDF",
+notes_intro:"Choisissez votre enfant pour voir ses notes validées, trimestre par trimestre.",f_comment:"Appréciation",kid_ok:"Demande envoyée. L’école la confirmera et choisira la classe.",
+dir_intro:"Confirmez les inscriptions, gérez les comptes et les droits, affectez les enseignants, puis validez les notes pour les rendre visibles aux parents. Un enseignant crée d’abord un compte sur le site, puis vous changez son rôle ici.",
+dir_pending:"Inscriptions à confirmer",none_pending:"Aucune demande en attente.",f_req:"souhaitée",confirm:"Confirmer",dir_accounts:"Comptes et droits",acc_col:"Compte",f_role:"Rôle",as_teacher:"Enseignant",as_noteach:"Aucun compte enseignant : changez d’abord le rôle d’un compte ci-dessus.",
+dir_validate:"Validation des notes",val_btn:"Valider les notes du trimestre",val_done:"{n} note(s) validée(s).",dir_log:"Journal des modifications de notes",none_log:"Aucune modification.",pre_list:"Pré-inscriptions reçues",none_pre:"Aucune pré-inscription.",
+te_intro:"Saisissez les notes des élèves de vos classes. Elles restent des brouillons jusqu’à validation par le directeur.",te_saved2:"Notes enregistrées en brouillon. Le directeur doit les valider avant que les parents les voient.",
+logout:"Se déconnecter",pre_ok:"Merci ! Votre pré-inscription est envoyée, l’école vous rappellera.",err_profile:"Profil introuvable. L’école doit finaliser la configuration du site."});
+Object.assign(T.en,{my_kids:"My children",st_ok:"Class",st_wait:"Awaiting confirmation, requested class",notes_none:"No validated grades yet.",print_btn:"Print or save as PDF",
+notes_intro:"Choose your child to see their validated grades, term by term.",f_comment:"Comment",kid_ok:"Request sent. The school will confirm it and choose the class.",
+dir_intro:"Confirm enrollments, manage accounts and rights, assign teachers, then validate grades to make them visible to parents. A teacher first creates an account on the site, then you change their role here.",
+dir_pending:"Enrollments to confirm",none_pending:"No pending request.",f_req:"requested",confirm:"Confirm",dir_accounts:"Accounts and rights",acc_col:"Account",f_role:"Role",as_teacher:"Teacher",as_noteach:"No teacher account: first change the role of an account above.",
+dir_validate:"Grade validation",val_btn:"Validate the term’s grades",val_done:"{n} grade(s) validated.",dir_log:"Grade change log",none_log:"No change.",pre_list:"Pre-registrations received",none_pre:"No pre-registration.",
+te_intro:"Enter the grades of the students in your classes. They stay drafts until the director validates them.",te_saved2:"Grades saved as drafts. The director must validate them before parents can see them.",
+logout:"Log out",pre_ok:"Thank you! Your pre-registration was sent, the school will call you back.",err_profile:"Profile not found. The school must finish setting up the site."});
+var SB_URL="https://miyoxlrgsbvuuofdbncz.supabase.co",SB_KEY="sb_publishable_oE8ZVt2WU2ywYnHvwP50Vw_-FwYWlLk",S=null,ME=null,ready=false;
+var CLASSES=[["g_mat",["Petite section","Moyenne section","Grande section"]],["g_pri",["CP1","CP2","CE1","CE2","CM1","CM2"]],["g_col",["6ème","5ème","4ème","3ème"]]];
+var CL=[].concat.apply([],CLASSES.map(function(g){return g[1]}));
+var SUBJ=[["Français","French"],["Mathématiques","Mathematics"],["Anglais","English"],["Histoire-Géographie","History-Geography"],["SVT","Life and Earth Sciences"],["Physique-Chimie","Physics-Chemistry"],["Éducation civique et morale","Civic and Moral Education"],["EPS","Physical Education"]];
+var PRIV=["enfants","notes","direction","enseignants"];
+function q(s){return document.querySelector(s)}
+function tt(){return T[document.documentElement.lang==="en"?"en":"fr"]}
+function h(t,x,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
+function opt(s,v,t){var o=h("option",t);o.value=v;s.appendChild(o)}
+function levelOf(c){for(var i=0;i<CLASSES.length;i++)if(CLASSES[i][1].indexOf(c)>=0)return CLASSES[i][0];return ""}
+function say(id,key){var m=document.getElementById(id);m.textContent=tt()[key];m.hidden=false}
+function fail(id,e){say(id,(e&&e.key)||"err_generic")}
+function saveS(){try{if(S)sessionStorage.setItem("s",JSON.stringify(S));else sessionStorage.removeItem("s")}catch(e){}}
 function sb(path,body){
-return fetch(SB_URL+path,{method:"POST",headers:{"Content-Type":"application/json","apikey":SB_KEY},body:JSON.stringify(body)}).catch(function(){var e=new Error("net");e.key="err_net";throw e}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){
+return fetch(SB_URL+path,{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY},body:JSON.stringify(body)}).catch(function(){var e=new Error("net");e.key="err_net";throw e}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){
 if(!r.ok){var c=j.error_code||"",e=new Error(c||"err");e.key=c==="invalid_credentials"?"err_login":c==="user_already_exists"?"err_exists":c==="weak_password"?"err_short":c==="email_not_confirmed"?"err_unconfirmed":"err_generic";throw e}
 return j})});
 }
+function refresh(){return sb("/auth/v1/token?grant_type=refresh_token",{refresh_token:S.refresh_token}).then(function(s){S=s;saveS()})}
+function api(m,p,b,pr,again){
+var hd={apikey:SB_KEY,"Content-Type":"application/json"};if(S)hd.Authorization="Bearer "+S.access_token;if(pr)hd.Prefer=pr;
+return fetch(SB_URL+p,{method:m,headers:hd,body:b?JSON.stringify(b):undefined}).catch(function(){var e=new Error("net");e.key="err_net";throw e}).then(function(r){return r.text().then(function(t){
+var j=null;try{j=t?JSON.parse(t):null}catch(x){}
+if(!r.ok){var e=new Error("err");e.status=r.status;e.key="err_generic";throw e}
+return j})}).catch(function(e){
+if(e.status===401&&S&&!again)return refresh().then(function(){return api(m,p,b,pr,1)},function(){logout();throw e});
+throw e});
+}
+function loadProfile(){return api("GET","/rest/v1/profiles?id=eq."+S.user.id+"&select=*").then(function(r){ME=r&&r[0];if(!ME){var e=new Error("noprofile");e.key="err_profile";throw e}})}
+function home(){return !ME?"connexion":ME.role==="director"?"direction":ME.role==="teacher"?"enseignants":"notes"}
+function allowed(x){
+if(PRIV.indexOf(x)<0)return true;
+if(!ME)return false;
+if(x==="enfants"||x==="notes")return ME.role==="parent";
+return x==="direction"?ME.role==="director":ME.role==="teacher";
+}
+function applyRole(){
+var r=ME&&ME.role;
+q('#space a[href="#enfants"]').hidden=r!=="parent";q('#space a[href="#notes"]').hidden=r!=="parent";
+q('#space a[href="#direction"]').hidden=r!=="director";q('#space a[href="#enseignants"]').hidden=r!=="teacher";
+q("#lo-btn").hidden=!ME;q("#space-btn").setAttribute("href","#"+home());
+}
+function logout(){S=null;ME=null;saveS();applyRole();if(location.hash==="#connexion")route();else location.hash="#connexion"}
 var authService={
 signUp:function(d){return sb("/auth/v1/signup",{email:d.email,password:d.password,data:{name:d.name,phone:d.phone||""}}).then(function(){return "signup_ok"})},
-signIn:function(d){return sb("/auth/v1/token?grant_type=password",{email:d.email,password:d.password}).then(function(s){session=s;return "login_ok"})}
+signIn:function(d){return sb("/auth/v1/token?grant_type=password",{email:d.email,password:d.password}).then(function(s){S=s;saveS();return loadProfile()}).then(function(){applyRole();location.hash="#"+home();return "login_ok"},function(e){if(!ME){S=null;saveS()}throw e})}
 };
-function say(id,key){var m=document.getElementById(id);m.textContent=T[document.documentElement.lang=="en"?"en":"fr"][key];m.hidden=false}
 function bind(formId,msgId,check,call){
 var f=document.getElementById(formId);
 f.addEventListener("submit",function(ev){
 ev.preventDefault();
-var d={};new FormData(f).forEach(function(v,k){d[k]=v});
+var d={};new FormData(f).forEach(function(v,k){d[k]=String(v).trim()});
 var bad=check(d);
 if(bad){say(msgId,bad);return}
-call(d).then(function(r){say(msgId,typeof r==="string"?r:"ok")}).catch(function(e){say(msgId,e&&e.message==="not_configured"?"soon":(e&&e.key)||"err_generic")});
+call(d).then(function(r){say(msgId,r||"ok")}).catch(function(e){fail(msgId,e)});
 });
 }
-bind("pre-form","pre-msg",function(d){return d.name&&d.phone&&d.first?"":"err_required"},function(d){return Promise.reject(new Error("not_configured"))});
 bind("login-form","login-msg",function(d){return d.email&&d.password?"":"err_required"},function(d){return authService.signIn(d)});
 bind("signup-form","signup-msg",function(d){
 if(!d.name||!d.email||!d.password)return "err_required";
@@ -555,234 +573,171 @@ if(d.password.length<8)return "err_short";
 if(d.password!==d.password2)return "err_mismatch";
 return "";
 },function(d){return authService.signUp(d)});
-/* Mode démonstration : les enfants inscrits restent en mémoire. Remplacer store par la base de données du service choisi. */
-var CLASSES=[["g_mat",["Petite section","Moyenne section","Grande section"]],["g_pri",["CP1","CP2","CE1","CE2","CM1","CM2"]],["g_col",["6ème","5ème","4ème","3ème"]]];
-var store={kids:[],add:function(k){this.kids.push(k);return Promise.resolve()},list:function(){return Promise.resolve(this.kids.slice())}};
-function renderClasses(){
-var L=T[document.documentElement.lang==="en"?"en":"fr"];
-var sel=document.getElementById("cls-select"),keep=sel.value,box=document.getElementById("classes");
-store.list().then(function(kids){
-sel.textContent="";box.textContent="";
-var p=document.createElement("option");p.value="";p.textContent=L.choose_class;sel.appendChild(p);
-CLASSES.forEach(function(g){
-var og=document.createElement("optgroup");og.label=L[g[0]];
-var h=document.createElement("h3");h.className="grp";h.textContent=L[g[0]];box.appendChild(h);
-var grid=document.createElement("div");grid.className="grid";box.appendChild(grid);
-g[1].forEach(function(c){
-var o=document.createElement("option");o.value=c;o.textContent=c;og.appendChild(o);
-var card=document.createElement("div");card.className="prog";
-var t=document.createElement("h3");t.textContent=c;card.appendChild(t);
-var names=kids.filter(function(k){return k.cls===c});
-if(!names.length){var e=document.createElement("p");e.textContent=L.none;card.appendChild(e)}
-else{var ul=document.createElement("ul");names.forEach(function(k){var li=document.createElement("li");li.textContent=k.first+" "+k.last;ul.appendChild(li)});card.appendChild(ul)}
-grid.appendChild(card);
+bind("pre-form","pre-msg",function(d){return d.name&&d.phone&&d.first?"":"err_required"},function(d){
+return api("POST","/rest/v1/preinscriptions",{parent_name:d.name,phone:d.phone,email:d.email||null,child_first:d.first,level:d.level},"return=minimal").then(function(){return "pre_ok"});
 });
-sel.appendChild(og);
-});
-sel.value=keep;
-});
+q("#lo-btn").addEventListener("click",logout);
+q("#print-btn").addEventListener("click",function(){window.print()});
+function renderKids(){
+var L=tt(),sel=q("#cls-select"),box=q("#kid-list");
+if(sel.options.length<2){sel.textContent="";opt(sel,"","");CL.forEach(function(c,i){opt(sel,String(i+1),c)})}
+sel.options[0].textContent=L.choose_class;
+api("GET","/rest/v1/students?select=id,first_name,last_name,class_id,requested_class_id,status&order=created_at.desc").then(function(r){
+box.textContent="";if(!r.length){box.appendChild(h("p",L.no_kid));return}
+r.forEach(function(k){var c=h("div",null,"prog");c.appendChild(h("h3",k.first_name+" "+k.last_name));
+c.appendChild(h("p",k.status==="confirmed"?L.st_ok+" : "+CL[k.class_id-1]:L.st_wait+" : "+(CL[k.requested_class_id-1]||"")));box.appendChild(c)});
+}).catch(function(e){fail("kid-msg",e)});
 }
-document.getElementById("kid-form").addEventListener("submit",function(ev){
+q("#kid-form").addEventListener("submit",function(ev){
 ev.preventDefault();
 var f=ev.target,d={};new FormData(f).forEach(function(v,k){d[k]=String(v).trim()});
 if(!d.first||!d.last||!d.cls){say("kid-msg","err_required");return}
-store.add({first:d.first,last:d.last,cls:d.cls}).then(function(){f.reset();renderClasses();renderNotes();say("kid-msg","kid_ok")});
+api("POST","/rest/v1/rpc/request_enrollment",{p_first:d.first,p_last:d.last,p_class:+d.cls}).then(function(){f.reset();renderKids();say("kid-msg","kid_ok")}).catch(function(e){fail("kid-msg",e)});
 });
-/* Notes d’exemple générées pour la démonstration. Remplacer demoGrades par les notes saisies par l’école dans la base de données. */
-var SUBJ=[["Français","French"],["Mathématiques","Mathematics"],["Anglais","English"],["Histoire-Géographie","History-Geography"],["SVT","Life and Earth Sciences"],["Physique-Chimie","Physics-Chemistry"],["Éducation civique et morale","Civic and Moral Education"],["EPS","Physical Education"]];
-function demoGrades(k,t){
-var s=0,str=k.first+k.last;
-for(var i=0;i<str.length;i++)s=(s*31+str.charCodeAt(i))%9973;
-return SUBJ.map(function(_,i){return 8+(s*(t+3)*(i+7))%12});
-}
 function renderNotes(){
-var en=document.documentElement.lang==="en",L=T[en?"en":"fr"];
-var sel=document.getElementById("child-select"),keep=sel.value,box=document.getElementById("trims"),msg=document.getElementById("notes-msg");
-store.list().then(function(kids){
-sel.textContent="";box.textContent="";
-var p=document.createElement("option");p.value="";p.textContent=L.choose_child;sel.appendChild(p);
-kids.forEach(function(k,i){var o=document.createElement("option");o.value=String(i);o.textContent=k.first+" "+k.last+" ("+k.cls+")";sel.appendChild(o)});
-sel.value=(keep!==""&&kids[+keep])?keep:"";
-var k=sel.value===""?null:kids[+sel.value];
-if(!k){msg.textContent=kids.length?"":L.no_kid;msg.hidden=kids.length>0;return}
-var saved=[1,2,3].some(function(n){return grades[sel.value+"-"+n]});msg.textContent=saved?L.notes_saved:L.notes_demo;msg.hidden=false;
-for(var t=1;t<=3;t++){
-var g=grades[sel.value+"-"+t]||demoGrades(k,t),card=document.createElement("div");card.className="prog";
-var h=document.createElement("h3");h.textContent=L.trim+" "+t;card.appendChild(h);
-var tb=document.createElement("table"),sum=0;
-var n=0;SUBJ.forEach(function(s,i){var r=tb.insertRow();r.insertCell().textContent=s[en?1:0];r.insertCell().textContent=g[i]==null?"—":g[i]+"/20";if(g[i]!=null){sum+=g[i];n++}});
+var L=tt(),en=document.documentElement.lang==="en",sel=q("#child-select"),box=q("#trims"),msg=q("#notes-msg"),keep=sel.value;
+api("GET","/rest/v1/students?select=id,first_name,last_name,class_id&order=first_name").then(function(kids){
+sel.textContent="";opt(sel,"",L.choose_child);
+kids.forEach(function(k){opt(sel,k.id,k.first_name+" "+k.last_name+(k.class_id?" ("+CL[k.class_id-1]+")":""))});
+sel.value=keep;box.textContent="";msg.hidden=true;q("#print-btn").hidden=true;
+if(!kids.length){say("notes-msg","no_kid");return}
+if(!sel.value)return;
+return api("GET","/rest/v1/grades?student_id=eq."+sel.value+"&select=term,subject_id,value").then(function(gr){
+if(!gr.length){say("notes-msg","notes_none");return}
+q("#print-btn").hidden=false;
+[1,2,3].forEach(function(t){
+var g={},n=0,sum=0;gr.forEach(function(x){if(x.term===t)g[x.subject_id]=+x.value});
+var c=h("div",null,"prog"),tb=document.createElement("table");c.appendChild(h("h3",L.trim+" "+t));
+SUBJ.forEach(function(s,i){var v=g[i+1],r=tb.insertRow();r.insertCell().textContent=s[en?1:0];r.insertCell().textContent=v==null?"—":v+"/20";if(v!=null){sum+=v;n++}});
 var ar=tb.insertRow();ar.className="avg";ar.insertCell().textContent=L.avg;ar.insertCell().textContent=n?(sum/n).toFixed(1).replace(".",en?".":",")+"/20":"—";
-var av=n?sum/n:0;
-var cm=document.createElement("p");cm.style.marginTop=".75rem";
-var cs=document.createElement("strong");cs.textContent=L.f_comment+" : ";cm.appendChild(cs);
-cm.appendChild(document.createTextNode(av>=15?L.cm_hi:av>=12?L.cm_mid:L.cm_lo));
-card.appendChild(tb);card.appendChild(cm);box.appendChild(card);
+c.appendChild(tb);
+if(n){var av=sum/n,p=h("p");p.style.marginTop=".75rem";p.appendChild(h("strong",L.f_comment+" : "));p.appendChild(document.createTextNode(av>=15?L.cm_hi:av>=12?L.cm_mid:L.cm_lo));c.appendChild(p)}
+box.appendChild(c);
+});
+});
+}).catch(function(e){fail("notes-msg",e)});
 }
+q("#child-select").addEventListener("change",renderNotes);
+function renderDir(){
+var L=tt(),en=document.documentElement.lang==="en";
+Promise.all([api("GET","/rest/v1/students?select=id,first_name,last_name,class_id,requested_class_id,status"),api("GET","/rest/v1/profiles?select=id,name,phone,role,can_view,can_edit&order=created_at.desc"),api("GET","/rest/v1/assignments?select=id,teacher_id,class_id,subject_id"),api("GET","/rest/v1/grade_log?select=*&order=changed_at.desc&limit=20"),api("GET","/rest/v1/preinscriptions?select=*&order=created_at.desc&limit=20")]).then(function(r){
+var kids=r[0],ppl=r[1],as=r[2],log=r[3],pre=r[4],nm={},sn={};
+ppl.forEach(function(p){nm[p.id]=p.name||"?"});kids.forEach(function(k){sn[k.id]=k.first_name+" "+k.last_name});
+var pb=q("#pending");pb.textContent="";
+var pend=kids.filter(function(k){return k.status==="pending"});
+if(!pend.length)pb.appendChild(h("p",L.none_pending));
+pend.forEach(function(k){
+var row=h("p",sn[k.id]+" — "+L.f_req+" : "+(CL[k.requested_class_id-1]||"")+" "),s=document.createElement("select");
+CL.forEach(function(c,i){opt(s,String(i+1),c)});s.value=String(k.requested_class_id);
+var b=h("button",L.confirm,"rm");b.type="button";
+b.addEventListener("click",function(){api("PATCH","/rest/v1/students?id=eq."+k.id,{class_id:+s.value,status:"confirmed"},"return=minimal").then(renderDir).catch(function(e){fail("dir-msg",e)})});
+row.appendChild(s);row.appendChild(b);pb.appendChild(row);
 });
+var tb=q("#accounts");tb.textContent="";var hr=tb.insertRow(),teachers=[];
+[L.acc_col,L.f_role,L.p_view,L.p_edit].forEach(function(x){var th=document.createElement("th");th.scope="col";th.textContent=x;hr.appendChild(th)});
+ppl.filter(function(p){return p.role!=="director"}).forEach(function(p){
+if(p.role==="teacher")teachers.push(p);
+var row=tb.insertRow(),rs=document.createElement("select"),v=document.createElement("input"),e=document.createElement("input");
+row.insertCell().textContent=p.name+(p.phone?" ("+p.phone+")":"");
+opt(rs,"parent",L.role_parent);opt(rs,"teacher",L.role_teacher);rs.value=p.role;
+v.type=e.type="checkbox";v.checked=p.can_view;e.checked=p.can_edit;
+v.setAttribute("aria-label",L.p_view+" : "+p.name);e.setAttribute("aria-label",L.p_edit+" : "+p.name);
+function save(){var t=rs.value==="teacher";api("PATCH","/rest/v1/profiles?id=eq."+p.id,{role:rs.value,can_view:t&&v.checked,can_edit:t&&e.checked},"return=minimal").then(renderDir).catch(function(x){fail("dir-msg",x)})}
+rs.addEventListener("change",save);
+v.addEventListener("change",function(){if(!v.checked)e.checked=false;save()});
+e.addEventListener("change",function(){if(e.checked)v.checked=true;save()});
+row.insertCell().appendChild(rs);row.insertCell().appendChild(v);row.insertCell().appendChild(e);
+});
+var st=q("#as-t"),sc=q("#as-c"),ss=q("#as-s"),vc=q("#val-c");
+st.textContent="";teachers.forEach(function(p){opt(st,p.id,p.name)});
+if(!sc.options.length)CL.forEach(function(c,i){opt(sc,String(i+1),c);opt(vc,String(i+1),c)});
+ss.textContent="";SUBJ.forEach(function(s,i){opt(ss,String(i+1),s[en?1:0])});
+q("#as-s-l").hidden=levelOf(CL[+sc.value-1])!=="g_col";
+var ul=q("#as-list");ul.textContent="";
+as.forEach(function(a){
+var li=h("li",(nm[a.teacher_id]||"?")+" : "+CL[a.class_id-1]+" — "+(a.subject_id?SUBJ[a.subject_id-1][en?1:0]:L.as_all)+" "),b=h("button",L.t_remove,"rm");b.type="button";
+b.addEventListener("click",function(){api("DELETE","/rest/v1/assignments?id=eq."+a.id,null,"return=minimal").then(renderDir)});
+li.appendChild(b);ul.appendChild(li);
+});
+var lg=q("#log-list");lg.textContent="";if(!log.length)lg.appendChild(h("li",L.none_log));
+log.forEach(function(x){lg.appendChild(h("li",new Date(x.changed_at).toLocaleString(en?"en-GB":"fr-FR")+" — "+(nm[x.changed_by]||"?")+" : "+(sn[x.student_id]||"?")+", "+L.trim+" "+x.term+", "+SUBJ[x.subject_id-1][en?1:0]+" : "+(x.old_value==null?"∅":x.old_value)+" → "+x.new_value))});
+var pl=q("#pre-list");pl.textContent="";if(!pre.length)pl.appendChild(h("li",L.none_pre));
+pre.forEach(function(x){pl.appendChild(h("li",new Date(x.created_at).toLocaleDateString(en?"en-GB":"fr-FR")+" — "+x.parent_name+", "+x.phone+(x.email?", "+x.email:"")+" — "+x.child_first+" ("+L[x.level==="mat"?"g_mat":x.level==="pri"?"g_pri":"g_col"]+")"))});
+}).catch(function(e){fail("dir-msg",e)});
 }
-document.getElementById("child-select").addEventListener("change",renderNotes);
-/* Mode démonstration : droits d’accès gardés en mémoire. En ligne, seul le compte du directeur pourra les modifier et le serveur devra refuser toute lecture ou modification de notes sans droit accordé. */
-var staff=[];
-function renderStaff(){
-renderAssign();
-var L=T[document.documentElement.lang==="en"?"en":"fr"],tb=document.getElementById("teachers");
-tb.textContent="";
-var hr=tb.insertRow();
-[L.t_col,L.p_view,L.p_edit,L.t_remove].forEach(function(x){var th=document.createElement("th");th.scope="col";th.textContent=x;hr.appendChild(th)});
-if(!staff.length){var nr=tb.insertRow(),nc=nr.insertCell();nc.colSpan=4;nc.textContent=L.t_none;return}
-staff.forEach(function(t){
-var r=tb.insertRow(),c=r.insertCell(),boxes={};
-c.textContent=t.name+" ("+t.email+")";
-["view","edit"].forEach(function(k){
-var cb=document.createElement("input");cb.type="checkbox";cb.checked=t[k];boxes[k]=cb;
-cb.setAttribute("aria-label",(k==="view"?L.p_view:L.p_edit)+" : "+t.name);
-cb.addEventListener("change",function(){
-t[k]=cb.checked;
-if(k==="edit"&&cb.checked)t.view=true;
-if(k==="view"&&!cb.checked)t.edit=false;
-boxes.view.checked=t.view;boxes.edit.checked=t.edit;renderWork();
-});
-r.insertCell().appendChild(cb);
-});
-var rb=document.createElement("button");rb.type="button";rb.className="rm";rb.textContent=L.t_remove;rb.setAttribute("aria-label",L.t_remove+" : "+t.name);
-rb.addEventListener("click",function(){if(meUser===t)meUser=null;staff.splice(staff.indexOf(t),1);renderStaff();renderTeacher()});
-r.insertCell().appendChild(rb);
-});
-}
-document.getElementById("teacher-form").addEventListener("submit",function(ev){
+q("#as-c").addEventListener("change",function(){q("#as-s-l").hidden=levelOf(CL[+this.value-1])!=="g_col"});
+q("#as-form").addEventListener("submit",function(ev){
 ev.preventDefault();
-var f=ev.target,d={};new FormData(f).forEach(function(v,k){d[k]=String(v).trim()});
-if(!d.name||!d.email||!d.tpwd){say("teacher-msg","err_required");return}
-if(d.tpwd.length<8){say("teacher-msg","err_short");return}
-if(staff.some(function(t){return t.email.toLowerCase()===d.email.toLowerCase()})){say("teacher-msg","t_dup");return}
-staff.push({name:d.name,email:d.email,pwd:d.tpwd,view:false,edit:false,as:[]});
-f.reset();renderStaff();renderTeacher();say("teacher-msg","t_ok");
+var c=+q("#as-c").value,col=levelOf(CL[c-1])==="g_col",t=q("#as-t").value;
+if(!t){say("as-msg","as_noteach");return}
+api("POST","/rest/v1/assignments",{teacher_id:t,class_id:c,subject_id:col?+q("#as-s").value:null},"return=minimal").then(function(){say("as-msg","ok");renderDir()}).catch(function(e){say("as-msg",e.status===409?"as_dup":"err_generic")});
 });
-/* Mode démonstration : mot de passe et notes gardés en mémoire. En ligne, le mot de passe doit être vérifié par le serveur (jamais dans la page) et les notes enregistrées dans la base de données. */
-var teacherPwd="",unlocked=false,grades={},meUser=null;
-function note(box,txt){var p=document.createElement("p");p.className="msg";p.textContent=txt;box.appendChild(p)}
-function renderTeacher(){
-var L=T[document.documentElement.lang==="en"?"en":"fr"];
-document.getElementById("lock-form").hidden=unlocked;
-document.getElementById("te-panel").hidden=!unlocked;
-if(!unlocked)return;
-document.getElementById("acct-form").hidden=!!meUser;
-renderWork();
-}
-function renderWork(){
-var en=document.documentElement.lang==="en",L=T[en?"en":"fr"],box=document.getElementById("te-work");
-box.textContent="";
-if(meUser&&staff.indexOf(meUser)<0)meUser=null;
-document.getElementById("acct-form").hidden=!!meUser;
-if(!meUser){if(!staff.length)note(box,L.te_nostaff);return}
-var t=meUser;
-var who=document.createElement("p");who.textContent=L.te_as+" "+t.name+" ";
-var out=document.createElement("button");out.type="button";out.className="rm";out.textContent=L.te_logout;out.addEventListener("click",function(){meUser=null;renderWork()});
-who.appendChild(out);box.appendChild(who);
-if(!t.view){note(box,L.te_noview);return}
-store.list().then(function(all){
-var kids=all.filter(function(k){return t.as.some(function(a){return a.cls===k.cls})});
-if(!t.as.length){note(box,L.te_noas);return}
-if(!kids.length){note(box,L.te_nokid);return}
+q("#val-form").addEventListener("submit",function(ev){
+ev.preventDefault();
+var L=tt(),c=q("#val-c").value,t=q("#val-t").value;
+api("GET","/rest/v1/students?class_id=eq."+c+"&select=id").then(function(ks){
+if(!ks.length){say("val-msg","none");return}
+return api("PATCH","/rest/v1/grades?status=eq.draft&term=eq."+t+"&student_id=in.("+ks.map(function(k){return k.id}).join(",")+")",{status:"validated"},"return=representation").then(function(r){var m=q("#val-msg");m.textContent=L.val_done.replace("{n}",r.length);m.hidden=false;renderDir()});
+}).catch(function(e){fail("val-msg",e)});
+});
+function renderTeach(){
+var L=tt(),en=document.documentElement.lang==="en",box=q("#te-work");box.textContent="";
+if(!ME.can_view){box.appendChild(h("p",L.te_noview,"msg"));return}
+Promise.all([api("GET","/rest/v1/assignments?teacher_id=eq."+ME.id+"&select=class_id,subject_id"),api("GET","/rest/v1/students?select=id,first_name,last_name,class_id&order=last_name")]).then(function(r){
+var as=r[0],kids=r[1];
+if(!as.length){box.appendChild(h("p",L.te_noas,"msg"));return}
+if(!kids.length){box.appendChild(h("p",L.te_nokid,"msg"));return}
 var f=document.createElement("form");f.noValidate=true;
-function lab(txt,el){var l=document.createElement("label"),s=document.createElement("span");s.textContent=txt;l.appendChild(s);l.appendChild(el);f.appendChild(l)}
-var ks=document.createElement("select");
-kids.forEach(function(k,i){var o=document.createElement("option");o.value=String(all.indexOf(k));o.textContent=k.first+" "+k.last+" ("+k.cls+")";ks.appendChild(o)});
-var ts=document.createElement("select");
-[1,2,3].forEach(function(n){var o=document.createElement("option");o.value=String(n);o.textContent=L.trim+" "+n;ts.appendChild(o)});
-lab(L.f_child,ks);lab(L.trim,ts);
-var tb=document.createElement("table");tb.className="teachers grd";
-var inputs=SUBJ.map(function(s){var r=tb.insertRow();r.insertCell().textContent=s[en?1:0];var inp=document.createElement("input");inp.type="number";inp.min="0";inp.max="20";inp.step="0.5";inp.disabled=!t.edit;inp.setAttribute("aria-label",s[en?1:0]);r.insertCell().appendChild(inp);return inp});
+function lab(t,el){var l=h("label"),s=h("span",t);l.appendChild(s);l.appendChild(el);f.appendChild(l)}
+var ks=document.createElement("select"),ts=document.createElement("select"),tb=document.createElement("table");
+kids.forEach(function(k){opt(ks,k.id,k.first_name+" "+k.last_name+" ("+CL[k.class_id-1]+")")});
+[1,2,3].forEach(function(n){opt(ts,String(n),L.trim+" "+n)});
+lab(L.f_child,ks);lab(L.trim,ts);tb.className="teachers grd";
+var inputs=SUBJ.map(function(s,i){var row=tb.insertRow(),inp=document.createElement("input");row.insertCell().textContent=s[en?1:0];inp.type="number";inp.min="0";inp.max="20";inp.step="0.5";inp.setAttribute("aria-label",s[en?1:0]);row.insertCell().appendChild(inp);return inp});
 f.appendChild(tb);
-function fill(){var g=grades[ks.value+"-"+ts.value],k=all[+ks.value];inputs.forEach(function(inp,i){inp.value=(g&&g[i]!=null)?String(g[i]):"";inp.disabled=!t.edit||!t.as.some(function(a){return a.cls===k.cls&&(a.s<0||a.s===i)})})}
+var m=h("p",null,"msg");m.hidden=true;m.setAttribute("role","status");
+function fill(){
+var k=kids.filter(function(x){return x.id===ks.value})[0];
+api("GET","/rest/v1/grades?student_id=eq."+ks.value+"&term=eq."+ts.value+"&select=subject_id,value,status").then(function(gr){
+var st={};gr.forEach(function(x){st[x.subject_id-1]=x});
+inputs.forEach(function(inp,i){var g=st[i];inp.value=g?String(g.value):"";inp.disabled=!ME.can_edit||!!(g&&g.status==="validated")||!as.some(function(a){return a.class_id===k.class_id&&(a.subject_id==null||a.subject_id===i+1)})});
+}).catch(function(e){m.textContent=L[e.key||"err_generic"];m.hidden=false});
+}
 ks.addEventListener("change",fill);ts.addEventListener("change",fill);fill();
-var m=document.createElement("p");m.className="msg";m.setAttribute("role","status");m.hidden=true;
-if(t.edit){
-var b=document.createElement("button");b.type="submit";b.className="btn main";b.textContent=L.te_save;f.appendChild(b);
+if(ME.can_edit){
+var b=h("button",L.te_save,"btn main");b.type="submit";f.appendChild(b);
 f.addEventListener("submit",function(ev){
 ev.preventDefault();
-var key=ks.value+"-"+ts.value,old=grades[key]||[],bad=false,v=inputs.map(function(inp,i){if(inp.disabled)return old[i]==null?null:old[i];var x=Number(inp.value);if(inp.value===""||isNaN(x)||x<0||x>20)bad=true;return x});
-if(bad){m.textContent=L.te_bad;m.hidden=false;return}
-grades[key]=v;m.textContent=L.te_saved;m.hidden=false;renderNotes();
+var rows=[],bad=false;
+inputs.forEach(function(inp,i){if(inp.disabled||inp.value==="")return;var x=Number(inp.value);if(isNaN(x)||x<0||x>20)bad=true;rows.push({student_id:ks.value,term:+ts.value,subject_id:i+1,value:x,status:"draft"})});
+if(bad||!rows.length){m.textContent=L.te_bad;m.hidden=false;return}
+api("POST","/rest/v1/grades?on_conflict=student_id,term,subject_id",rows,"resolution=merge-duplicates,return=minimal").then(function(){m.textContent=L.te_saved2;m.hidden=false;fill()}).catch(function(e){m.textContent=L[e.key||"err_generic"];m.hidden=false});
 });
 }else{m.textContent=L.te_readonly;m.hidden=false}
 box.appendChild(f);box.appendChild(m);
-});
+}).catch(function(e){fail("te-msg",e)});
 }
-function levelOf(c){for(var i=0;i<CLASSES.length;i++)if(CLASSES[i][1].indexOf(c)>=0)return CLASSES[i][0];return ""}
-function renderAssign(){
-var en=document.documentElement.lang==="en",L=T[en?"en":"fr"];
-var st=document.getElementById("as-t"),sc=document.getElementById("as-c"),ss=document.getElementById("as-s"),ul=document.getElementById("as-list"),kt=st.value;
-st.textContent="";staff.forEach(function(t,i){var o=document.createElement("option");o.value=String(i);o.textContent=t.name;st.appendChild(o)});st.value=kt;
-if(!sc.options.length)CLASSES.forEach(function(g){g[1].forEach(function(c){var o=document.createElement("option");o.value=c;o.textContent=c;sc.appendChild(o)})});
-ss.textContent="";SUBJ.forEach(function(s,i){var o=document.createElement("option");o.value=String(i);o.textContent=s[en?1:0];ss.appendChild(o)});
-document.getElementById("as-s-l").hidden=levelOf(sc.value)!=="g_col";
-ul.textContent="";
-staff.forEach(function(t){t.as.forEach(function(a,j){var li=document.createElement("li");li.textContent=t.name+" : "+a.cls+" — "+(a.s<0?L.as_all:SUBJ[a.s][en?1:0])+" ";var b=document.createElement("button");b.type="button";b.className="rm";b.textContent=L.t_remove;b.addEventListener("click",function(){t.as.splice(j,1);renderAssign();renderWork()});li.appendChild(b);ul.appendChild(li)})});
-}
-document.getElementById("as-c").addEventListener("change",renderAssign);
-document.getElementById("as-form").addEventListener("submit",function(ev){
-ev.preventDefault();
-var t=staff[+document.getElementById("as-t").value],c=document.getElementById("as-c").value,col=levelOf(c)==="g_col",s=col?+document.getElementById("as-s").value:-1;
-if(!t){say("as-msg","te_nostaff");return}
-if(staff.some(function(u){return u.as.some(function(a){return a.cls===c&&a.s===s})})){say("as-msg","as_dup");return}
-t.as.push({cls:c,s:s});say("as-msg","ok");renderAssign();renderWork();
-});
-/* Mode démonstration : les comptes enseignants sont gardés en mémoire. En ligne, les mots de passe personnels seront stockés chiffrés (hachés) côté serveur, jamais dans la page. */
-document.getElementById("acct-form").addEventListener("submit",function(ev){
-ev.preventDefault();
-var d={};new FormData(ev.target).forEach(function(v,k){d[k]=String(v).trim()});
-var u=staff.filter(function(t){return t.email.toLowerCase()===d.email.toLowerCase()&&t.pwd===d.apwd})[0];
-if(!u){say("acct-msg","te_bad_login");return}
-meUser=u;ev.target.reset();document.getElementById("acct-msg").hidden=true;renderWork();
-});
-document.getElementById("pwd-form").addEventListener("submit",function(ev){
-ev.preventDefault();
-var v=String(new FormData(ev.target).get("pwd")||"").trim();
-if(v.length<8){say("pwd-msg","err_short");return}
-teacherPwd=v;unlocked=false;meUser=null;ev.target.reset();say("pwd-msg","pwd_ok");renderTeacher();
-});
-document.getElementById("lock-form").addEventListener("submit",function(ev){
-ev.preventDefault();
-var v=String(new FormData(ev.target).get("pwd")||"");
-if(!teacherPwd){say("lock-msg","te_nopwd");return}
-if(v!==teacherPwd){say("lock-msg","te_wrong");return}
-unlocked=true;ev.target.reset();document.getElementById("lock-msg").hidden=true;renderTeacher();
-});
-/* Mode démonstration : le rôle se choisit en bas de page. En ligne, le rôle viendra du compte connecté et le serveur devra refuser l’accès aux sections Direction et Enseignants aux parents (masquer un lien ne protège rien). */
-var role="parent";
-function allowed(h){
-if(h==="direction")return role==="director";
-if(h==="enseignants")return role!=="parent";
-return true;
-}
-function applyRole(){
-document.getElementById("cls-block").hidden=role==="parent";
-document.querySelector('a[href="#direction"]').hidden=role!=="director";
-document.querySelector('a[href="#enseignants"]').hidden=role==="parent";
-}
-document.getElementById("role-select").addEventListener("change",function(ev){
-role=ev.target.value;unlocked=false;meUser=null;applyRole();renderTeacher();location.hash=role==="director"?"#direction":role==="teacher"?"#enseignants":"#connexion";route();
-});
-applyRole();
 function route(){
-var h=location.hash.slice(1),blocked=!allowed(h);if(blocked)h="";var auth=h==="connexion"||h==="inscription"||h==="enfants"||h==="notes"||h==="direction"||h==="enseignants";
+var x=location.hash.slice(1),blocked=false;
+if(ME&&(x==="connexion"||x==="inscription")){location.hash="#"+home();return}
+if(!allowed(x)){blocked=!!ME;x=ME?"":"connexion"}
+var auth=["connexion","inscription"].concat(PRIV).indexOf(x)>=0;
 document.body.classList.toggle("authview",auth);
 document.getElementById("home").hidden=auth;
-document.getElementById("connexion").hidden=h!=="connexion";
-document.getElementById("inscription").hidden=h!=="inscription";
-document.getElementById("enfants").hidden=h!=="enfants";
-document.getElementById("notes").hidden=h!=="notes";
-document.getElementById("direction").hidden=h!=="direction";
-document.getElementById("enseignants").hidden=h!=="enseignants";
+["connexion","inscription"].concat(PRIV).forEach(function(id){document.getElementById(id).hidden=x!==id});
 document.getElementById("deny-msg").hidden=!blocked;
-if(auth||!h||h==="top"){window.scrollTo(0,0)}else{var t=document.getElementById(h);if(t)t.scrollIntoView()}
+if(ready){
+if(x==="enfants")renderKids();else if(x==="notes")renderNotes();else if(x==="direction")renderDir();else if(x==="enseignants")renderTeach();
 }
+if(auth||!x||x==="top"){window.scrollTo(0,0)}else{var t=document.getElementById(x);if(t)t.scrollIntoView()}
+}
+function renderAll(){if(ready)route()}
 window.addEventListener("hashchange",route);
-route();
 var start="fr";
 try{start=localStorage.getItem("lang")||(navigator.language||"fr").slice(0,2)}catch(e){}
+try{S=JSON.parse(sessionStorage.getItem("s")||"null")}catch(e){S=null}
 setLang(start==="en"?"en":"fr");
+(S?loadProfile().catch(function(){S=null;ME=null;saveS()}):Promise.resolve()).then(function(){ready=true;applyRole();route()});
 </script>
 </body>
 </html>
