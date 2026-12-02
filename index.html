@@ -200,21 +200,6 @@ footer{border:0;border-top:1px solid var(--gb);border-radius:0;box-shadow:none;c
 @media (max-width:600px){.bar,.lang,.nav-btn,button.nav-btn,.btn.alt,.val,.prog,.msg,.steps li,details,.auth form,.pre form,.rm,footer{-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}.bar{padding:.7rem 1rem}}
 @media (prefers-reduced-transparency:reduce){.bar,.lang,.nav-btn,button.nav-btn,.btn.alt,.val,.prog,.msg,.steps li,details,.auth form,.pre form,.rm,footer{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}}
 @media print{html{background:#fff}body::before,.hero::after{display:none}.prog,.msg,.val{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid #bbb;box-shadow:none}.prog *{color:#000!important}.prog::before,.prog::after{display:none}}
-/* barre fixe */
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;overflow:visible}
-.herowrap{overflow-x:clip}
-html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 6.5rem)}
-#space{padding:1rem 0 0}
-nav a{white-space:nowrap}
-@media (max-width:700px){
-html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 8rem)}
-.bar nav{flex:1 1 100%;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:.25rem 1rem}
-.bar nav::-webkit-scrollbar,#space::-webkit-scrollbar{display:none}
-.bar nav>*{flex:none}
-#space{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-#space>*{flex:none}
-}
-@media print{.herowrap{display:none!important}}
 </style>
 </head>
 <body>
@@ -235,9 +220,6 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 8rem)}
 </div>
 </nav>
 </div>
-</div>
-</header>
-<div class="wrap">
 <nav id="space" aria-label="Espace">
 <a class="nav-btn" href="#enfants" data-i18n="nav_kids"></a>
 <a class="nav-btn" href="#notes" data-i18n="nav_notes"></a>
@@ -245,8 +227,6 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 8rem)}
 <a class="nav-btn" href="#enseignants" data-i18n="nav_te"></a>
 <button type="button" class="nav-btn" id="lo-btn" data-i18n="logout" hidden></button>
 </nav>
-</div>
-<div class="wrap herowrap">
 <div class="hero" id="top">
 <h1 data-i18n="hero_title"></h1>
 <p data-i18n="hero_sub"></p>
@@ -256,6 +236,7 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 8rem)}
 </div>
 </div>
 </div>
+</header>
 <div class="zig" aria-hidden="true"></div>
 <main>
 <div id="home">
