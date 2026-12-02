@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Idée Afrique : école maternelle, primaire et collège. Programmes, admissions, pré-inscription et espace parents.">
+<title>Idée Afrique</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Fraunces:opsz,wght@9..144,500;600&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F8FA;--ink:#1B2540;--indigo:#1B2A4A;--gold:#F2B705;--green:#2F6B4F;--card:#fff;--muted:#4A5568;--line:#D9DEE8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1626;--ink:#E8ECF5;--card:#18223A;--muted:#A9B4CC;--line:#2A3656;--green:#5BB08A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1626;--ink:#E8ECF5;--card:#18223A;--muted:#A9B4CC;--line:#2A3656;--green:#5BB08A;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "Nunito Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+header{background:var(--indigo);color:#F7F8FA}
+.bar{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;justify-content:space-between;padding:1rem 0}
+.logo{font:800 1.4rem "Bricolage Grotesque",system-ui,sans-serif;text-decoration:none}
+.logo span{color:var(--gold)}
+nav{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;align-items:center}
+nav a{text-decoration:none;font-weight:600;padding:.35rem 0}
+nav a:hover{color:var(--gold)}
+.lang{display:flex;border:1px solid rgba(255,255,255,.4);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:inherit;font:600 .9rem "Nunito Sans",sans-serif;padding:.35rem .8rem;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#1B2A4A}
+.hero{padding:4.5rem 0 5rem;max-width:40rem}
+.hero h1{font-size:clamp(2.4rem,7vw,4.4rem);font-weight:800}
+.hero p{font-size:1.2rem;margin:1.25rem 0 2rem;color:#D5DBEA}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-block;padding:.8rem 1.4rem;border-radius:6px;font-weight:700;text-decoration:none}
+.btn.main{background:var(--gold);color:#1B2A4A}
+.btn.alt{border:2px solid #F7F8FA;color:#F7F8FA}
+.zig{height:20px;background:linear-gradient(135deg,var(--indigo) 25%,transparent 25%) -10px 0,linear-gradient(225deg,var(--indigo) 25%,transparent 25%) -10px 0;background-size:20px 20px}
+section{padding:4rem 0}
+section h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:1rem}
+.lead{max-width:40rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.5rem;margin-top:2rem}
+.grid h3{font-size:1.25rem;margin-bottom:.4rem}
+.grid p{margin:0;color:var(--muted)}
+.val{border-left:4px solid var(--gold);padding-left:1rem}
+.prog{background:var(--card);border-top:6px solid var(--green);padding:1.25rem 1.25rem 1.5rem;border-radius:4px}
+.steps{list-style:none;counter-reset:s;padding:0;margin:2rem 0;display:grid;gap:1rem;max-width:40rem}
+.steps li{counter-increment:s;display:flex;gap:1rem;align-items:flex-start}
+.steps li::before{content:counter(s);flex:none;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--gold);color:#1B2A4A;font:800 1rem "Bricolage Grotesque",sans-serif;display:grid;place-items:center}
+.band{background:var(--card);border-block:1px solid var(--line)}
+address{font-style:normal;display:grid;gap:.4rem;margin-top:1.5rem}
+footer{background:var(--indigo);color:#C5CCDF;padding:1.5rem 0;font-size:.95rem}
+.auth{padding:3rem 0}
+.auth form{max-width:28rem;display:grid;gap:1rem;margin-top:1.5rem}
+.auth label{display:grid;gap:.3rem;font-weight:600}
+.auth input,.auth select{font:inherit;padding:.7rem .8rem;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.auth button[type=submit]{justify-self:start;border:0;cursor:pointer;font-family:inherit;font-size:inherit}
+.msg{max-width:28rem;margin-top:1rem;padding:.8rem 1rem;border-left:4px solid var(--gold);background:var(--card)}
+.swap{margin-top:1.25rem}
+.grp{margin-top:2rem}
+.pick{max-width:28rem;margin-top:1.5rem}
+.prog table{width:100%;border-collapse:collapse;margin-top:.5rem}
+.prog td{padding:.4rem 0;border-bottom:1px solid var(--line)}
+.prog td:last-child{text-align:right;font-weight:600}
+.prog .avg td{border-bottom:0;font-weight:700;color:var(--green)}
+.teachers{width:100%;max-width:40rem;border-collapse:collapse;margin-top:1.5rem}
+.teachers th,.teachers td{padding:.5rem .4rem;border-bottom:1px solid var(--line);text-align:left}
+.teachers th:not(:first-child),.teachers td:not(:first-child){text-align:center}
+.teachers input{padding:0;width:1.25rem;height:1.25rem;accent-color:var(--green)}
+.grd input{width:5rem;height:auto;padding:.4rem .5rem}
+.foot{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;justify-content:space-between;align-items:center}
+.demo select{font:inherit;padding:.3rem .5rem;border-radius:6px}
+.rm{background:none;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:.3rem .7rem;font:inherit;cursor:pointer}
+.prog ul{margin:.5rem 0 0;padding-left:1.1rem;color:var(--muted)}
+.nav-btn{border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:.35rem .8rem}
+body.authview .hero{display:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#space{display:none;flex-wrap:wrap;gap:.5rem .75rem;padding:0 0 1rem}
+body.authview #space{display:flex}
+.pre form{max-width:28rem;display:grid;gap:1rem;margin-top:1.5rem}
+.pre label{display:grid;gap:.3rem;font-weight:600}
+.pre input,.pre select{font:inherit;padding:.7rem .8rem;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.pre button[type=submit]{justify-self:start;border:0;cursor:pointer;font:inherit;font-weight:700}
+details{border-bottom:1px solid var(--line);padding:.8rem 0;max-width:40rem}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.5rem 0 0;color:var(--muted)}
+.docs{padding-left:1.1rem;color:var(--muted)}
+.foot a{color:#F2B705}
+.demobar{background:var(--gold);color:#1B2A4A;padding:.45rem 0;font-size:.95rem}
+.demobar label{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-weight:700}
+:root{--bg:#FBF9F4;--indigo:#0F1B33;--gold:#C9A24A;--line:#E6E0D2;--shadow:0 1px 2px rgba(15,27,51,.06),0 14px 34px rgba(15,27,51,.09)}
+header{background:radial-gradient(1100px 480px at 85% -10%,rgba(201,162,74,.28),transparent 60%),linear-gradient(160deg,#0F1B33,#1D3160)}
+h1,h2,.logo{font-family:"Fraunces",Georgia,serif;letter-spacing:-.01em}
+.logo{font-weight:600;font-size:1.6rem}
+.hero{padding:5.5rem 0 6.5rem}
+.hero h1{font-weight:600;line-height:1.05}
+.hero p{color:#C9D2E6}
+.zig{display:none}
+section{padding:5rem 0}
+section h2{font-weight:600}
+.btn{border-radius:999px;padding:.85rem 1.7rem;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:linear-gradient(135deg,#E8CB82,#C9A24A);color:#0F1B33;box-shadow:0 8px 20px rgba(201,162,74,.35)}
+.btn.alt{border:1.5px solid rgba(255,255,255,.55)}
+.nav-btn{border-radius:999px;border:1px solid rgba(201,162,74,.8);color:#E8CB82;padding:.4rem 1.1rem}
+.nav-btn:hover{background:rgba(201,162,74,.15)}
+.val{border-left:0;border-top:2px solid var(--gold);padding:1rem 0 0}
+.prog{border:1px solid var(--line);border-top:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);position:relative;overflow:hidden;padding-top:1.6rem}
+.prog::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--green),var(--gold))}
+.band{background:linear-gradient(180deg,rgba(201,162,74,.08),transparent 60%),var(--card)}
+.auth input,.auth select,.pre input,.pre select{border-radius:10px;padding:.8rem .95rem}
+.auth input:focus,.pre input:focus,.auth select:focus,.pre select:focus{border-color:var(--gold);outline:0;box-shadow:0 0 0 3px rgba(201,162,74,.3)}
+.msg{border-radius:10px;box-shadow:var(--shadow)}
+.steps li::before{background:linear-gradient(135deg,#E8CB82,#C9A24A)}
+footer{background:#0A1426}
+.demobar{font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+<div class="demobar"><div class="wrap"><label class="demo"><span data-i18n="demo_role"></span> <select id="role-select"><option value="parent" data-i18n="role_parent"></option><option value="teacher" data-i18n="role_teacher"></option><option value="director" data-i18n="role_director"></option></select></label></div></div>
+<div class="wrap">
+<div class="bar">
+<a class="logo" href="#top">Idée <span>Afrique</span></a>
+<nav aria-label="Navigation">
+<a href="#about" data-i18n="nav_about"></a>
+<a href="#programs" data-i18n="nav_programs"></a>
+<a href="#admissions" data-i18n="nav_admissions"></a>
+<a href="#news" data-i18n="nav_news"></a>
+<a href="#contact" data-i18n="nav_contact"></a>
+<a class="nav-btn" href="#connexion" data-i18n="nav_space"></a>
+<div class="lang" role="group" aria-label="Langue / Language">
+<button type="button" data-lang="fr" aria-pressed="true">FR</button>
+<button type="button" data-lang="en" aria-pressed="false">EN</button>
+</div>
+</nav>
+</div>
+<nav id="space" aria-label="Espace">
+<a class="nav-btn" href="#inscription" data-i18n="nav_signup"></a>
+<a class="nav-btn" href="#enfants" data-i18n="nav_kids"></a>
+<a class="nav-btn" href="#notes" data-i18n="nav_notes"></a>
+<a class="nav-btn" href="#direction" data-i18n="nav_dir"></a>
+<a class="nav-btn" href="#enseignants" data-i18n="nav_te"></a>
+</nav>
+<div class="hero" id="top">
+<h1 data-i18n="hero_title"></h1>
+<p data-i18n="hero_sub"></p>
+<div class="btns">
+<a class="btn main" href="#preinscription" data-i18n="hero_cta1"></a>
+<a class="btn alt" href="#contact" data-i18n="hero_cta2"></a>
+</div>
+</div>
+</div>
+</header>
+<div class="zig" aria-hidden="true"></div>
+<main>
+<div id="home">
+<div class="wrap"><p class="msg" id="deny-msg" role="status" hidden data-i18n="denied"></p></div>
+<section id="about">
+<div class="wrap">
+<h2 data-i18n="about_title"></h2>
+<p class="lead" data-i18n="about_text"></p>
+<div class="grid">
+<div class="val"><h3 data-i18n="v1t"></h3><p data-i18n="v1d"></p></div>
+<div class="val"><h3 data-i18n="v2t"></h3><p data-i18n="v2d"></p></div>
+<div class="val"><h3 data-i18n="v3t"></h3><p data-i18n="v3d"></p></div>
+</div>
+</div>
+</section>
+<section id="programs" class="band">
+<div class="wrap">
+<h2 data-i18n="prog_title"></h2>
+<div class="grid">
+<div class="prog"><h3 data-i18n="p1t"></h3><p data-i18n="p1d"></p></div>
+<div class="prog"><h3 data-i18n="p2t"></h3><p data-i18n="p2d"></p></div>
+<div class="prog"><h3 data-i18n="p3t"></h3><p data-i18n="p3d"></p></div>
+</div>
+</div>
+</section>
+<section id="admissions">
+<div class="wrap">
+<h2 data-i18n="adm_title"></h2>
+<p class="lead" data-i18n="adm_intro"></p>
+<ol class="steps">
+<li data-i18n="s1"></li>
+<li data-i18n="s2"></li>
+<li data-i18n="s3"></li>
+<li data-i18n="s4"></li>
+</ol>
+</div>
+</section>
+<section id="preinscription" class="band pre">
+<div class="wrap">
+<h2 data-i18n="pre_title"></h2>
+<p class="lead" data-i18n="pre_intro"></p>
+<form id="pre-form" novalidate>
+<label><span data-i18n="f_name"></span><input type="text" name="name" autocomplete="name" required></label>
+<label><span data-i18n="f_phone_req"></span><input type="tel" name="phone" autocomplete="tel" required></label>
+<label><span data-i18n="f_email"></span><input type="email" name="email" autocomplete="email"></label>
+<label><span data-i18n="f_kid_first"></span><input type="text" name="first" autocomplete="off" required></label>
+<label><span data-i18n="f_level"></span><select name="level"><option value="mat" data-i18n="g_mat"></option><option value="pri" data-i18n="g_pri"></option><option value="col" data-i18n="g_col"></option></select></label>
+<button class="btn main" type="submit" data-i18n="pre_btn"></button>
+</form>
+<p class="msg" id="pre-msg" role="status" hidden></p>
+</div>
+</section>
+<section id="news">
+<div class="wrap">
+<h2 data-i18n="news_title"></h2>
+<p class="lead" data-i18n="news_lead"></p>
+<div class="grid">
+<div class="val"><h3 data-i18n="n1t"></h3><p data-i18n="n_tbd"></p></div>
+<div class="val"><h3 data-i18n="n2t"></h3><p data-i18n="n_tbd"></p></div>
+<div class="val"><h3 data-i18n="n3t"></h3><p data-i18n="n_tbd"></p></div>
+</div>
+</div>
+</section>
+<section id="fees" class="band">
+<div class="wrap">
+<h2 data-i18n="fees_title"></h2>
+<p class="lead" data-i18n="fees_text"></p>
+<ul class="docs"><li data-i18n="d1"></li><li data-i18n="d2"></li><li data-i18n="d3"></li></ul>
+</div>
+</section>
+<section id="team">
+<div class="wrap">
+<h2 data-i18n="team_title"></h2>
+<p class="lead" data-i18n="team_text"></p>
+</div>
+</section>
+<section id="faq">
+<div class="wrap">
+<h2 data-i18n="faq_title"></h2>
+<details><summary data-i18n="q1"></summary><p data-i18n="a1"></p></details>
+<details><summary data-i18n="q2"></summary><p data-i18n="a2"></p></details>
+<details><summary data-i18n="q3"></summary><p data-i18n="a3"></p></details>
+</div>
+</section>
+<section id="contact" class="band">
+<div class="wrap">
+<h2 data-i18n="contact_title"></h2>
+<p class="lead" data-i18n="contact_text"></p>
+<address>
+<span data-i18n="c_addr"></span>
+<span data-i18n="c_phone"></span>
+<span data-i18n="c_mail"></span>
+</address>
+</div>
+</section>
+<section id="legal">
+<div class="wrap">
+<h2 data-i18n="legal_title"></h2>
+<p class="lead" data-i18n="legal_text"></p>
+</div>
+</section>
+</div>
+<div id="connexion" class="auth" hidden>
+<div class="wrap">
+<h2 data-i18n="login_title"></h2>
+<p class="lead" data-i18n="login_intro"></p>
+<form id="login-form" novalidate>
+<label><span data-i18n="f_email"></span><input type="email" name="email" autocomplete="email" required></label>
+<label><span data-i18n="f_password"></span><input type="password" name="password" autocomplete="current-password" required></label>
+<button class="btn main" type="submit" data-i18n="login_btn"></button>
+</form>
+<p class="msg" id="login-msg" role="status" hidden></p>
+<p class="swap"><span data-i18n="login_swap"></span> <a href="#inscription" data-i18n="nav_signup"></a></p>
+</div>
+</div>
+<div id="inscription" class="auth" hidden>
+<div class="wrap">
+<h2 data-i18n="signup_title"></h2>
+<p class="lead" data-i18n="signup_intro"></p>
+<form id="signup-form" novalidate>
+<label><span data-i18n="f_name"></span><input type="text" name="name" autocomplete="name" required></label>
+<label><span data-i18n="f_email"></span><input type="email" name="email" autocomplete="email" required></label>
+<label><span data-i18n="f_phone"></span><input type="tel" name="phone" autocomplete="tel"></label>
+<label><span data-i18n="f_password"></span><input type="password" name="password" autocomplete="new-password" minlength="8" required></label>
+<label><span data-i18n="f_password2"></span><input type="password" name="password2" autocomplete="new-password" required></label>
+<button class="btn main" type="submit" data-i18n="signup_btn"></button>
+</form>
+<p class="msg" id="signup-msg" role="status" hidden></p>
+<p class="swap"><span data-i18n="signup_swap"></span> <a href="#connexion" data-i18n="nav_login"></a></p>
+</div>
+</div>
+<div id="enfants" class="auth" hidden>
+<div class="wrap">
+<h2 data-i18n="kid_title"></h2>
+<p class="lead" data-i18n="kid_intro"></p>
+<form id="kid-form" novalidate>
+<label><span data-i18n="f_kid_first"></span><input type="text" name="first" autocomplete="off" required></label>
+<label><span data-i18n="f_kid_last"></span><input type="text" name="last" autocomplete="off" required></label>
+<label><span data-i18n="f_class"></span><select name="cls" id="cls-select" required></select></label>
+<button class="btn main" type="submit" data-i18n="kid_btn"></button>
+</form>
+<p class="msg" id="kid-msg" role="status" hidden></p>
+<div id="cls-block"><h2 class="grp" data-i18n="cls_title"></h2>
+<p class="lead" data-i18n="cls_note"></p>
+<div id="classes"></div></div>
+</div>
+</div>
+<div id="notes" class="auth" hidden>
+<div class="wrap">
+<h2 data-i18n="notes_title"></h2>
+<p class="lead" data-i18n="notes_intro"></p>
+<label class="pick"><span data-i18n="f_child"></span><select id="child-select"></select></label>
+<p class="msg" id="notes-msg" role="status" hidden></p>
+<div class="grid" id="trims"></div>
+</div>
+</div>
+<div id="direction" class="auth" hidden>
+<div class="wrap">
+<h2 data-i18n="dir_title"></h2>
+<p class="lead" data-i18n="dir_intro"></p>
+<form id="pwd-form" novalidate>
+<label><span data-i18n="f_pwd_set"></span><input type="text" name="pwd" autocomplete="off" required></label>
+<button class="btn main" type="submit" data-i18n="pwd_btn"></button>
+</form>
+<p class="msg" id="pwd-msg" role="status" hidden></p>
+<form id="teacher-form" novalidate>
+<label><span data-i18n="f_t_name"></span><input type="text" name="name" autocomplete="off" required></label>
+<label><span data-i18n="f_email"></span><input type="email" name="email" autocomplete="off" required></label>
+<label><span data-i18n="f_t_pwd"></span><input type="text" name="tpwd" autocomplete="off" required></label>
+<button class="btn main" type="submit" data-i18n="t_add"></button>
+</form>
+<p class="msg" id="teacher-msg" role="status" hidden></p>
+<div style="overflow-x:auto"><table class="teachers" id="teachers"></table></div>
+<h3 class="grp" data-i18n="as_title"></h3>
+<p class="lead" data-i18n="as_note"></p>
+<form id="as-form" novalidate>
+<label><span data-i18n="t_col"></span><select id="as-t"></select></label>
+<label><span data-i18n="as_class"></span><select id="as-c"></select></label>
+<label id="as-s-l"><span data-i18n="as_subj"></span><select id="as-s"></select></label>
+<button class="btn main" type="submit" data-i18n="as_btn"></button>
+</form>
+<p class="msg" id="as-msg" role="status" hidden></p>
+<ul id="as-list" class="docs"></ul>
+<p class="lead" style="margin-top:1rem" data-i18n="dir_note"></p>
+</div>
+</div>
+<div id="enseignants" class="auth" hidden>
+<div class="wrap">
+<h2 data-i18n="te_title"></h2>
+<p class="lead" data-i18n="te_intro"></p>
+<form id="lock-form" novalidate>
+<label><span data-i18n="f_pwd_te"></span><input type="password" name="pwd" autocomplete="off" required></label>
+<button class="btn main" type="submit" data-i18n="te_unlock"></button>
+</form>
+<p class="msg" id="lock-msg" role="status" hidden></p>
+<div id="te-panel" hidden>
+<form id="acct-form" novalidate>
+<label><span data-i18n="f_email"></span><input type="email" name="email" autocomplete="off" required></label>
+<label><span data-i18n="f_te_pwd"></span><input type="password" name="apwd" autocomplete="off" required></label>
+<button class="btn main" type="submit" data-i18n="te_login"></button>
+</form>
+<p class="msg" id="acct-msg" role="status" hidden></p>
+<div id="te-work"></div>
+</div>
+</div>
+</div>
+</main>
+<footer><div class="wrap foot"><span><span data-i18n="foot"></span> <a href="#legal" data-i18n="legal_link"></a></span></div></footer>
+<script>
+var T={
+fr:{
+nav_about:"L’école",nav_programs:"Programmes",nav_admissions:"Admissions",nav_contact:"Contact",
+hero_title:"Une idée d’avenir, ancrée en Afrique.",
+hero_sub:"Idée Afrique accueille les enfants et les jeunes dans un cadre où l’on apprend, où l’on ose et où l’on construit.",
+hero_cta1:"Inscrire mon enfant",hero_cta2:"Nous contacter",
+about_title:"Une école qui donne envie d’apprendre",
+about_text:"Notre mission : offrir à chaque élève une éducation exigeante, ouverte sur le monde et fière de ses racines africaines.",
+v1t:"Exigence",v1d:"Des objectifs clairs et un suivi attentif pour que chaque élève progresse.",
+v2t:"Ouverture",v2d:"Deux langues, des idées venues de partout et la curiosité comme réflexe.",
+v3t:"Esprit d’initiative",v3d:"Des projets concrets pour apprendre à imaginer, décider et réaliser.",
+prog_title:"Nos programmes",
+p1t:"Maternelle",p1d:"Éveil, jeux et premiers apprentissages dans un cadre rassurant.",
+p2t:"Primaire",p2d:"Lecture, calcul, sciences et langues, avec des bases solides.",
+p3t:"Collège",p3d:"Approfondissement des matières et préparation aux examens.",
+adm_title:"Inscrire votre enfant",
+adm_intro:"Les inscriptions se font en quatre étapes simples.",
+s1:"Contactez l’école pour demander un rendez-vous.",
+s2:"Rencontrez l’équipe et visitez l’établissement.",
+s3:"Remettez le dossier d’inscription complété.",
+s4:"Recevez la confirmation et les informations de rentrée.",
+contact_title:"Nous contacter",
+contact_text:"Une question sur l’école ou les inscriptions ? Écrivez-nous ou appelez-nous.",
+c_addr:"Adresse : à compléter",c_phone:"Téléphone / WhatsApp : à compléter",c_mail:"E-mail : à compléter",
+foot:"© Idée Afrique. Tous droits réservés.",
+nav_login:"Connexion",nav_signup:"Inscription",
+login_title:"Connexion à l’espace parents",login_intro:"Cet espace est réservé aux parents. Connectez-vous avec votre adresse e-mail.",
+signup_title:"Inscription des parents",signup_intro:"Cet espace est réservé aux parents. Créez votre compte en quelques instants.",
+f_name:"Nom du parent ou tuteur",
+f_email:"Adresse e-mail",f_phone:"Téléphone (facultatif)",f_password:"Mot de passe",f_password2:"Confirmer le mot de passe",
+login_btn:"Se connecter",signup_btn:"Créer mon compte",
+login_swap:"Pas encore de compte ?",signup_swap:"Vous avez déjà un compte ?",
+err_required:"Remplissez tous les champs obligatoires.",err_short:"Le mot de passe doit contenir au moins 8 caractères.",err_mismatch:"Les deux mots de passe ne sont pas identiques.",
+err_generic:"L’opération a échoué. Réessayez dans un instant.",ok:"C’est fait.",
+soon:"Le service de connexion n’est pas encore branché : rien n’a été envoyé ni enregistré.",
+nav_kids:"Inscrire un enfant",kid_title:"Inscrire mon enfant",kid_intro:"Indiquez le nom de votre enfant et choisissez sa classe : il sera ajouté à la liste de cette classe.",
+f_kid_first:"Prénom de l’enfant",f_kid_last:"Nom de l’enfant",f_class:"Classe",choose_class:"Choisir une classe",kid_btn:"Inscrire l’enfant",
+kid_ok:"Enfant ajouté à sa classe. Mode démonstration : les données disparaissent si vous rechargez la page.",
+cls_title:"Les classes",cls_note:"Aperçu de la liste de chaque classe. En ligne, cette liste sera visible uniquement par l’école ; chaque parent verra seulement ses propres enfants.",
+none:"Aucun élève inscrit.",g_mat:"Maternelle",g_pri:"Primaire",g_col:"Collège",
+nav_notes:"Notes",notes_title:"Notes de mon enfant",notes_intro:"Choisissez votre enfant pour voir ses notes trimestre par trimestre.",
+f_child:"Enfant",choose_child:"Choisir un enfant",trim:"Trimestre",avg:"Moyenne",
+notes_demo:"Notes et appréciations d’exemple (démonstration). En ligne, ce seront celles saisies par l’école, visibles uniquement par les parents de l’enfant.",
+no_kid:"Aucun enfant inscrit pour l’instant. Inscrivez d’abord votre enfant.",
+f_comment:"Appréciation de l’enseignant",cm_hi:"Excellent trimestre, continuez ainsi.",cm_mid:"Bon trimestre, des progrès à confirmer.",cm_lo:"Des efforts sont nécessaires. N’hésitez pas à rencontrer l’enseignant.",
+nav_dir:"Direction",dir_title:"Espace direction",dir_intro:"Seul le directeur accorde aux enseignants le droit de voir ou de modifier les notes des élèves. Sans droit accordé, un enseignant n’a accès à aucune note.",
+f_t_name:"Nom de l’enseignant",t_add:"Ajouter l’enseignant",t_col:"Enseignant",p_view:"Voir les notes",p_edit:"Modifier les notes",t_none:"Aucun enseignant ajouté.",
+t_ok:"Compte créé sans aucun accès aux notes. Communiquez l’e-mail et le mot de passe provisoire à l’enseignant, puis cochez les droits à lui accorder.",
+dir_note:"Mode démonstration : en ligne, cette page sera réservée au compte du directeur, et le serveur refusera toute lecture ou modification de notes à un enseignant sans droit accordé.",
+nav_te:"Enseignants",te_title:"Espace enseignants",te_intro:"Entrez le mot de passe donné par le directeur, puis connectez-vous avec le compte créé pour vous.",
+f_pwd_te:"Mot de passe enseignants",te_unlock:"Accéder",te_nopwd:"Le directeur n’a pas encore défini de mot de passe.",te_wrong:"Mot de passe incorrect.",
+f_me:"Je suis",choose_me:"Choisir mon nom",te_nostaff:"Le directeur n’a pas encore ajouté d’enseignant.",
+te_noview:"Le directeur ne vous a pas encore accordé l’accès aux notes.",te_nokid:"Aucun élève inscrit pour l’instant.",
+te_save:"Enregistrer les notes",te_bad:"Saisissez une note entre 0 et 20 pour chaque matière.",te_saved:"Notes enregistrées. Le parent les voit dans son espace.",
+te_readonly:"Vous pouvez consulter ces notes, mais le directeur ne vous a pas accordé le droit de les modifier.",
+f_pwd_set:"Mot de passe des enseignants (8 caractères minimum)",pwd_btn:"Enregistrer le mot de passe",
+pwd_ok:"Mot de passe enregistré. Communiquez-le vous-même aux enseignants. S’il change, tous devront le ressaisir.",
+notes_saved:"Les trimestres saisis par l’école affichent leurs vraies notes ; les autres montrent des exemples (démonstration).",
+denied:"Cet espace est réservé au personnel de l’école.",demo_role:"Démonstration : voir le site en tant que",role_parent:"Parent",role_teacher:"Enseignant",role_director:"Directeur",
+f_t_pwd:"Mot de passe provisoire du compte (8 caractères minimum)",t_dup:"Un compte existe déjà avec cet e-mail.",t_remove:"Retirer le compte",
+f_te_pwd:"Votre mot de passe personnel",te_login:"Me connecter",te_as:"Connecté :",te_logout:"Changer de compte",te_bad_login:"E-mail ou mot de passe personnel incorrect."
+},
+en:{
+nav_about:"About",nav_programs:"Programs",nav_admissions:"Admissions",nav_contact:"Contact",
+hero_title:"A vision for the future, rooted in Africa.",
+hero_sub:"Idée Afrique welcomes children and young people into a place where they learn, dare and build.",
+hero_cta1:"Enroll my child",hero_cta2:"Contact us",
+about_title:"A school that makes learning exciting",
+about_text:"Our mission: give every student a demanding education that is open to the world and proud of its African roots.",
+v1t:"Excellence",v1d:"Clear goals and close follow-up so every student makes progress.",
+v2t:"Openness",v2d:"Two languages, ideas from everywhere and curiosity as a habit.",
+v3t:"Initiative",v3d:"Hands-on projects that teach students to imagine, decide and deliver.",
+prog_title:"Our programs",
+p1t:"Preschool",p1d:"Discovery, play and first lessons in a reassuring setting.",
+p2t:"Primary school",p2d:"Reading, math, science and languages, with solid foundations.",
+p3t:"Middle school",p3d:"Deeper study of each subject and preparation for exams.",
+adm_title:"Enroll your child",
+adm_intro:"Enrollment takes four simple steps.",
+s1:"Contact the school to request an appointment.",
+s2:"Meet the team and visit the campus.",
+s3:"Submit the completed enrollment file.",
+s4:"Receive your confirmation and back-to-school information.",
+contact_title:"Contact us",
+contact_text:"A question about the school or enrollment? Write to us or call us.",
+c_addr:"Address: to be added",c_phone:"Phone / WhatsApp: to be added",c_mail:"Email: to be added",
+foot:"© Idée Afrique. All rights reserved.",
+nav_login:"Log in",nav_signup:"Sign up",
+login_title:"Parent space login",login_intro:"This space is reserved for parents. Log in with your email address.",
+signup_title:"Parent sign-up",signup_intro:"This space is reserved for parents. Create your account in a few moments.",
+f_name:"Parent or guardian name",
+f_email:"Email address",f_phone:"Phone (optional)",f_password:"Password",f_password2:"Confirm password",
+login_btn:"Log in",signup_btn:"Create my account",
+login_swap:"No account yet?",signup_swap:"Already have an account?",
+err_required:"Fill in all required fields.",err_short:"The password must be at least 8 characters long.",err_mismatch:"The two passwords do not match.",
+err_generic:"Something went wrong. Please try again in a moment.",ok:"Done.",
+soon:"The sign-in service is not connected yet: nothing was sent or saved.",
+nav_kids:"Enroll a child",kid_title:"Enroll my child",kid_intro:"Enter your child’s name and choose their class: they will be added to that class list.",
+f_kid_first:"Child’s first name",f_kid_last:"Child’s last name",f_class:"Class",choose_class:"Choose a class",kid_btn:"Enroll the child",
+kid_ok:"Child added to their class. Demo mode: the data disappears if you reload the page.",
+cls_title:"Classes",cls_note:"Preview of each class list. Once live, this list will only be visible to the school; each parent will only see their own children.",
+none:"No student enrolled.",g_mat:"Preschool",g_pri:"Primary school",g_col:"Middle school",
+nav_notes:"Grades",notes_title:"My child’s grades",notes_intro:"Choose your child to see their grades term by term.",
+f_child:"Child",choose_child:"Choose a child",trim:"Term",avg:"Average",
+notes_demo:"Sample grades and comments (demo). Once live, these will be the ones entered by the school, visible only to the child’s parents.",
+no_kid:"No child enrolled yet. Enroll your child first.",
+f_comment:"Teacher’s comment",cm_hi:"Excellent term, keep it up.",cm_mid:"Good term, progress still to be confirmed.",cm_lo:"More effort is needed. Feel free to meet the teacher.",
+nav_dir:"Director",dir_title:"Director’s space",dir_intro:"Only the director gives teachers the right to view or edit student grades. Without a granted right, a teacher can access no grades at all.",
+f_t_name:"Teacher’s name",t_add:"Add the teacher",t_col:"Teacher",p_view:"View grades",p_edit:"Edit grades",t_none:"No teacher added.",
+t_ok:"Account created with no access to grades. Give the teacher the email and temporary password, then tick the rights to grant.",
+dir_note:"Demo mode: once live, this page will be reserved for the director’s account, and the server will refuse any reading or editing of grades by a teacher without a granted right.",
+nav_te:"Teachers",te_title:"Teachers’ space",te_intro:"Enter the password given by the director, then log in with the account created for you.",
+f_pwd_te:"Teachers’ password",te_unlock:"Enter",te_nopwd:"The director has not set a password yet.",te_wrong:"Wrong password.",
+f_me:"I am",choose_me:"Choose my name",te_nostaff:"The director has not added any teacher yet.",
+te_noview:"The director has not given you access to grades yet.",te_nokid:"No student enrolled yet.",
+te_save:"Save grades",te_bad:"Enter a grade between 0 and 20 for every subject.",te_saved:"Grades saved. The parent sees them in their space.",
+te_readonly:"You can view these grades, but the director has not given you the right to edit them.",
+f_pwd_set:"Teachers’ password (8 characters minimum)",pwd_btn:"Save the password",
+pwd_ok:"Password saved. Share it with the teachers yourself. If it changes, everyone will have to enter it again.",
+notes_saved:"Terms entered by the school show their real grades; the others show samples (demo).",
+denied:"This space is reserved for school staff.",demo_role:"Demo: view the site as",role_parent:"Parent",role_teacher:"Teacher",role_director:"Director",
+f_t_pwd:"Account temporary password (8 characters minimum)",t_dup:"An account with this email already exists.",t_remove:"Remove account",
+f_te_pwd:"Your personal password",te_login:"Log in",te_as:"Logged in as",te_logout:"Switch account",te_bad_login:"Wrong email or personal password."
+}};
+Object.assign(T.fr,{nav_news:"Actualités",nav_space:"Espace parents / personnel",nav_signup:"Créer mon compte parent",nav_kids:"Inscrire mon enfant",
+hero_cta1:"Pré-inscrire mon enfant",signup_title:"Créer mon compte parent",
+kid_title:"Demande d’inscription de mon enfant",kid_intro:"Indiquez le nom de votre enfant et la classe souhaitée. L’école examine la demande, la confirme et affecte la classe.",f_class:"Classe souhaitée",kid_btn:"Envoyer la demande",
+kid_ok:"Demande enregistrée (démonstration). L’école la confirmera ; les données disparaissent si vous rechargez la page.",
+cls_note:"Liste réservée à l’école : un parent ne la voit jamais. En ligne, chaque parent verra seulement ses propres enfants.",
+pre_title:"Pré-inscription",pre_intro:"Sans créer de compte : laissez vos coordonnées, l’école vous rappellera.",f_phone_req:"Téléphone ou WhatsApp",f_level:"Niveau souhaité",pre_btn:"Envoyer la pré-inscription",
+news_title:"Actualités et calendrier scolaire",news_lead:"Nouvelles de l’école et dates importantes de l’année, à compléter par l’école.",n1t:"Rentrée scolaire",n2t:"Réunion parents-enseignants",n3t:"Vacances et jours fériés",n_tbd:"Date à communiquer.",
+fees_title:"Frais de scolarité et documents",fees_text:"Les montants par niveau seront publiés ici par l’école. Documents à télécharger :",d1:"Règlement intérieur (bientôt disponible)",d2:"Liste de fournitures (bientôt disponible)",d3:"Dossier d’inscription (bientôt disponible)",
+team_title:"Équipe pédagogique",team_text:"Présentation du directeur et des enseignants, avec photos, à ajouter avec leur accord.",
+faq_title:"Questions fréquentes",q1:"Comment inscrire mon enfant ?",a1:"Envoyez une pré-inscription ci-dessus, sans compte : l’école vous recontacte pour fixer un rendez-vous.",
+q2:"Qui verra les notes de mon enfant ?",a2:"Une fois le site en ligne, seuls les parents de l’enfant les verront, après validation par la direction.",
+q3:"Quelles données sont collectées ?",a3:"Uniquement le nécessaire à l’inscription et au suivi scolaire. Aucune liste d’élèves n’est visible publiquement.",
+legal_title:"Mentions légales et confidentialité",legal_text:"À compléter : nom de l’établissement, adresse, responsable de la publication, hébergeur et politique de confidentialité des données des élèves et des parents, selon la réglementation applicable.",legal_link:"Mentions légales et confidentialité"});
+Object.assign(T.en,{nav_news:"News",nav_space:"Parents / staff area",nav_signup:"Create my parent account",nav_kids:"Enroll my child",
+hero_cta1:"Pre-register my child",signup_title:"Create my parent account",
+kid_title:"My child’s enrollment request",kid_intro:"Enter your child’s name and the class you would like. The school reviews the request, confirms it and assigns the class.",f_class:"Requested class",kid_btn:"Send the request",
+kid_ok:"Request saved (demo). The school will confirm it; the data disappears if you reload the page.",
+cls_note:"List reserved for the school: a parent never sees it. Once live, each parent will only see their own children.",
+pre_title:"Pre-registration",pre_intro:"No account needed: leave your details and the school will call you back.",f_phone_req:"Phone or WhatsApp",f_level:"Level requested",pre_btn:"Send pre-registration",
+news_title:"News and school calendar",news_lead:"School news and key dates of the year, to be completed by the school.",n1t:"Back to school",n2t:"Parent-teacher meeting",n3t:"Holidays and days off",n_tbd:"Date to be announced.",
+fees_title:"Tuition and documents",fees_text:"Amounts for each level will be published here by the school. Documents to download:",d1:"School rules (coming soon)",d2:"Supply list (coming soon)",d3:"Enrollment file (coming soon)",
+team_title:"Teaching team",team_text:"Introduction of the director and teachers, with photos, to be added with their consent.",
+faq_title:"Frequently asked questions",q1:"How do I enroll my child?",a1:"Send a pre-registration above, no account needed: the school will contact you to set up an appointment.",
+q2:"Who will see my child’s grades?",a2:"Once live, only the child’s parents will, after validation by the school director.",
+q3:"What data is collected?",a3:"Only what is needed for enrollment and school follow-up. No student list is publicly visible.",
+legal_title:"Legal notice and privacy",legal_text:"To be completed: school name, address, publisher, host and privacy policy for student and parent data, according to the applicable regulations.",legal_link:"Legal notice and privacy"});
+Object.assign(T.fr,{as_title:"Affectations des enseignants",as_note:"Maternelle et primaire : un seul enseignant par classe, pour toute l’année et toutes les matières. Collège : un enseignant par matière et par classe.",as_class:"Classe",as_subj:"Matière",as_btn:"Affecter",as_all:"toutes les matières",as_dup:"Cette classe (ou cette matière) a déjà un enseignant.",te_noas:"Le directeur ne vous a pas encore affecté de classe.",te_bad:"Saisissez une note entre 0 et 20 pour chacune de vos matières."});
+Object.assign(T.en,{as_title:"Teacher assignments",as_note:"Preschool and primary: one teacher per class, for the whole year and all subjects. Middle school: one teacher per subject and per class.",as_class:"Class",as_subj:"Subject",as_btn:"Assign",as_all:"all subjects",as_dup:"This class (or subject) already has a teacher.",te_noas:"The director has not assigned you a class yet.",te_bad:"Enter a grade between 0 and 20 for each of your subjects."});
+Object.assign(T.fr,{signup_ok:"Compte créé. Si un e-mail de confirmation vous est envoyé, cliquez sur le lien, puis connectez-vous.",login_ok:"Connexion réussie.",err_login:"E-mail ou mot de passe incorrect.",err_exists:"Un compte existe déjà avec cet e-mail.",err_net:"Connexion au service impossible. Vérifiez votre réseau et réessayez.",err_unconfirmed:"Confirmez d’abord votre adresse e-mail avec le lien reçu."});
+Object.assign(T.en,{signup_ok:"Account created. If a confirmation email is sent, click the link, then log in.",login_ok:"Logged in.",err_login:"Wrong email or password.",err_exists:"An account with this email already exists.",err_net:"Cannot reach the service. Check your network and try again.",err_unconfirmed:"Please confirm your email address first using the link you received."});
+function setLang(l){
+document.documentElement.lang=l;
+document.querySelectorAll("[data-i18n]").forEach(function(e){e.textContent=T[l][e.dataset.i18n]});
+document.querySelectorAll("[data-lang]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.lang===l))});
+document.title=l==="fr"?"Idée Afrique | École":"Idée Afrique | School";
+try{localStorage.setItem("lang",l)}catch(e){}
+if(typeof renderClasses==="function")renderClasses();
+if(typeof renderNotes==="function")renderNotes();
+if(typeof renderStaff==="function")renderStaff();
+if(typeof renderTeacher==="function")renderTeacher();
+}
+document.querySelectorAll("[data-lang]").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.lang)})});
+/* Service d’authentification : à brancher (Supabase, Firebase, etc.). Remplacer ces deux fonctions par les appels du service choisi. */
+var SB_URL="https://miyoxlrgsbvuuofdbncz.supabase.co",SB_KEY="sb_publishable_oE8ZVt2WU2ywYnHvwP50Vw_-FwYWlLk",session=null;
+function sb(path,body){
+return fetch(SB_URL+path,{method:"POST",headers:{"Content-Type":"application/json","apikey":SB_KEY},body:JSON.stringify(body)}).catch(function(){var e=new Error("net");e.key="err_net";throw e}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){
+if(!r.ok){var c=j.error_code||"",e=new Error(c||"err");e.key=c==="invalid_credentials"?"err_login":c==="user_already_exists"?"err_exists":c==="weak_password"?"err_short":c==="email_not_confirmed"?"err_unconfirmed":"err_generic";throw e}
+return j})});
+}
+var authService={
+signUp:function(d){return sb("/auth/v1/signup",{email:d.email,password:d.password,data:{name:d.name,phone:d.phone||""}}).then(function(){return "signup_ok"})},
+signIn:function(d){return sb("/auth/v1/token?grant_type=password",{email:d.email,password:d.password}).then(function(s){session=s;return "login_ok"})}
+};
+function say(id,key){var m=document.getElementById(id);m.textContent=T[document.documentElement.lang=="en"?"en":"fr"][key];m.hidden=false}
+function bind(formId,msgId,check,call){
+var f=document.getElementById(formId);
+f.addEventListener("submit",function(ev){
+ev.preventDefault();
+var d={};new FormData(f).forEach(function(v,k){d[k]=v});
+var bad=check(d);
+if(bad){say(msgId,bad);return}
+call(d).then(function(r){say(msgId,typeof r==="string"?r:"ok")}).catch(function(e){say(msgId,e&&e.message==="not_configured"?"soon":(e&&e.key)||"err_generic")});
+});
+}
+bind("pre-form","pre-msg",function(d){return d.name&&d.phone&&d.first?"":"err_required"},function(d){return Promise.reject(new Error("not_configured"))});
+bind("login-form","login-msg",function(d){return d.email&&d.password?"":"err_required"},function(d){return authService.signIn(d)});
+bind("signup-form","signup-msg",function(d){
+if(!d.name||!d.email||!d.password)return "err_required";
+if(d.password.length<8)return "err_short";
+if(d.password!==d.password2)return "err_mismatch";
+return "";
+},function(d){return authService.signUp(d)});
+/* Mode démonstration : les enfants inscrits restent en mémoire. Remplacer store par la base de données du service choisi. */
+var CLASSES=[["g_mat",["Petite section","Moyenne section","Grande section"]],["g_pri",["CP1","CP2","CE1","CE2","CM1","CM2"]],["g_col",["6ème","5ème","4ème","3ème"]]];
+var store={kids:[],add:function(k){this.kids.push(k);return Promise.resolve()},list:function(){return Promise.resolve(this.kids.slice())}};
+function renderClasses(){
+var L=T[document.documentElement.lang==="en"?"en":"fr"];
+var sel=document.getElementById("cls-select"),keep=sel.value,box=document.getElementById("classes");
+store.list().then(function(kids){
+sel.textContent="";box.textContent="";
+var p=document.createElement("option");p.value="";p.textContent=L.choose_class;sel.appendChild(p);
+CLASSES.forEach(function(g){
+var og=document.createElement("optgroup");og.label=L[g[0]];
+var h=document.createElement("h3");h.className="grp";h.textContent=L[g[0]];box.appendChild(h);
+var grid=document.createElement("div");grid.className="grid";box.appendChild(grid);
+g[1].forEach(function(c){
+var o=document.createElement("option");o.value=c;o.textContent=c;og.appendChild(o);
+var card=document.createElement("div");card.className="prog";
+var t=document.createElement("h3");t.textContent=c;card.appendChild(t);
+var names=kids.filter(function(k){return k.cls===c});
+if(!names.length){var e=document.createElement("p");e.textContent=L.none;card.appendChild(e)}
+else{var ul=document.createElement("ul");names.forEach(function(k){var li=document.createElement("li");li.textContent=k.first+" "+k.last;ul.appendChild(li)});card.appendChild(ul)}
+grid.appendChild(card);
+});
+sel.appendChild(og);
+});
+sel.value=keep;
+});
+}
+document.getElementById("kid-form").addEventListener("submit",function(ev){
+ev.preventDefault();
+var f=ev.target,d={};new FormData(f).forEach(function(v,k){d[k]=String(v).trim()});
+if(!d.first||!d.last||!d.cls){say("kid-msg","err_required");return}
+store.add({first:d.first,last:d.last,cls:d.cls}).then(function(){f.reset();renderClasses();renderNotes();say("kid-msg","kid_ok")});
+});
+/* Notes d’exemple générées pour la démonstration. Remplacer demoGrades par les notes saisies par l’école dans la base de données. */
+var SUBJ=[["Français","French"],["Mathématiques","Mathematics"],["Anglais","English"],["Histoire-Géographie","History-Geography"],["SVT","Life and Earth Sciences"],["Physique-Chimie","Physics-Chemistry"],["Éducation civique et morale","Civic and Moral Education"],["EPS","Physical Education"]];
+function demoGrades(k,t){
+var s=0,str=k.first+k.last;
+for(var i=0;i<str.length;i++)s=(s*31+str.charCodeAt(i))%9973;
+return SUBJ.map(function(_,i){return 8+(s*(t+3)*(i+7))%12});
+}
+function renderNotes(){
+var en=document.documentElement.lang==="en",L=T[en?"en":"fr"];
+var sel=document.getElementById("child-select"),keep=sel.value,box=document.getElementById("trims"),msg=document.getElementById("notes-msg");
+store.list().then(function(kids){
+sel.textContent="";box.textContent="";
+var p=document.createElement("option");p.value="";p.textContent=L.choose_child;sel.appendChild(p);
+kids.forEach(function(k,i){var o=document.createElement("option");o.value=String(i);o.textContent=k.first+" "+k.last+" ("+k.cls+")";sel.appendChild(o)});
+sel.value=(keep!==""&&kids[+keep])?keep:"";
+var k=sel.value===""?null:kids[+sel.value];
+if(!k){msg.textContent=kids.length?"":L.no_kid;msg.hidden=kids.length>0;return}
+var saved=[1,2,3].some(function(n){return grades[sel.value+"-"+n]});msg.textContent=saved?L.notes_saved:L.notes_demo;msg.hidden=false;
+for(var t=1;t<=3;t++){
+var g=grades[sel.value+"-"+t]||demoGrades(k,t),card=document.createElement("div");card.className="prog";
+var h=document.createElement("h3");h.textContent=L.trim+" "+t;card.appendChild(h);
+var tb=document.createElement("table"),sum=0;
+var n=0;SUBJ.forEach(function(s,i){var r=tb.insertRow();r.insertCell().textContent=s[en?1:0];r.insertCell().textContent=g[i]==null?"—":g[i]+"/20";if(g[i]!=null){sum+=g[i];n++}});
+var ar=tb.insertRow();ar.className="avg";ar.insertCell().textContent=L.avg;ar.insertCell().textContent=n?(sum/n).toFixed(1).replace(".",en?".":",")+"/20":"—";
+var av=n?sum/n:0;
+var cm=document.createElement("p");cm.style.marginTop=".75rem";
+var cs=document.createElement("strong");cs.textContent=L.f_comment+" : ";cm.appendChild(cs);
+cm.appendChild(document.createTextNode(av>=15?L.cm_hi:av>=12?L.cm_mid:L.cm_lo));
+card.appendChild(tb);card.appendChild(cm);box.appendChild(card);
+}
+});
+}
+document.getElementById("child-select").addEventListener("change",renderNotes);
+/* Mode démonstration : droits d’accès gardés en mémoire. En ligne, seul le compte du directeur pourra les modifier et le serveur devra refuser toute lecture ou modification de notes sans droit accordé. */
+var staff=[];
+function renderStaff(){
+renderAssign();
+var L=T[document.documentElement.lang==="en"?"en":"fr"],tb=document.getElementById("teachers");
+tb.textContent="";
+var hr=tb.insertRow();
+[L.t_col,L.p_view,L.p_edit,L.t_remove].forEach(function(x){var th=document.createElement("th");th.scope="col";th.textContent=x;hr.appendChild(th)});
+if(!staff.length){var nr=tb.insertRow(),nc=nr.insertCell();nc.colSpan=4;nc.textContent=L.t_none;return}
+staff.forEach(function(t){
+var r=tb.insertRow(),c=r.insertCell(),boxes={};
+c.textContent=t.name+" ("+t.email+")";
+["view","edit"].forEach(function(k){
+var cb=document.createElement("input");cb.type="checkbox";cb.checked=t[k];boxes[k]=cb;
+cb.setAttribute("aria-label",(k==="view"?L.p_view:L.p_edit)+" : "+t.name);
+cb.addEventListener("change",function(){
+t[k]=cb.checked;
+if(k==="edit"&&cb.checked)t.view=true;
+if(k==="view"&&!cb.checked)t.edit=false;
+boxes.view.checked=t.view;boxes.edit.checked=t.edit;renderWork();
+});
+r.insertCell().appendChild(cb);
+});
+var rb=document.createElement("button");rb.type="button";rb.className="rm";rb.textContent=L.t_remove;rb.setAttribute("aria-label",L.t_remove+" : "+t.name);
+rb.addEventListener("click",function(){if(meUser===t)meUser=null;staff.splice(staff.indexOf(t),1);renderStaff();renderTeacher()});
+r.insertCell().appendChild(rb);
+});
+}
+document.getElementById("teacher-form").addEventListener("submit",function(ev){
+ev.preventDefault();
+var f=ev.target,d={};new FormData(f).forEach(function(v,k){d[k]=String(v).trim()});
+if(!d.name||!d.email||!d.tpwd){say("teacher-msg","err_required");return}
+if(d.tpwd.length<8){say("teacher-msg","err_short");return}
+if(staff.some(function(t){return t.email.toLowerCase()===d.email.toLowerCase()})){say("teacher-msg","t_dup");return}
+staff.push({name:d.name,email:d.email,pwd:d.tpwd,view:false,edit:false,as:[]});
+f.reset();renderStaff();renderTeacher();say("teacher-msg","t_ok");
+});
+/* Mode démonstration : mot de passe et notes gardés en mémoire. En ligne, le mot de passe doit être vérifié par le serveur (jamais dans la page) et les notes enregistrées dans la base de données. */
+var teacherPwd="",unlocked=false,grades={},meUser=null;
+function note(box,txt){var p=document.createElement("p");p.className="msg";p.textContent=txt;box.appendChild(p)}
+function renderTeacher(){
+var L=T[document.documentElement.lang==="en"?"en":"fr"];
+document.getElementById("lock-form").hidden=unlocked;
+document.getElementById("te-panel").hidden=!unlocked;
+if(!unlocked)return;
+document.getElementById("acct-form").hidden=!!meUser;
+renderWork();
+}
+function renderWork(){
+var en=document.documentElement.lang==="en",L=T[en?"en":"fr"],box=document.getElementById("te-work");
+box.textContent="";
+if(meUser&&staff.indexOf(meUser)<0)meUser=null;
+document.getElementById("acct-form").hidden=!!meUser;
+if(!meUser){if(!staff.length)note(box,L.te_nostaff);return}
+var t=meUser;
+var who=document.createElement("p");who.textContent=L.te_as+" "+t.name+" ";
+var out=document.createElement("button");out.type="button";out.className="rm";out.textContent=L.te_logout;out.addEventListener("click",function(){meUser=null;renderWork()});
+who.appendChild(out);box.appendChild(who);
+if(!t.view){note(box,L.te_noview);return}
+store.list().then(function(all){
+var kids=all.filter(function(k){return t.as.some(function(a){return a.cls===k.cls})});
+if(!t.as.length){note(box,L.te_noas);return}
+if(!kids.length){note(box,L.te_nokid);return}
+var f=document.createElement("form");f.noValidate=true;
+function lab(txt,el){var l=document.createElement("label"),s=document.createElement("span");s.textContent=txt;l.appendChild(s);l.appendChild(el);f.appendChild(l)}
+var ks=document.createElement("select");
+kids.forEach(function(k,i){var o=document.createElement("option");o.value=String(all.indexOf(k));o.textContent=k.first+" "+k.last+" ("+k.cls+")";ks.appendChild(o)});
+var ts=document.createElement("select");
+[1,2,3].forEach(function(n){var o=document.createElement("option");o.value=String(n);o.textContent=L.trim+" "+n;ts.appendChild(o)});
+lab(L.f_child,ks);lab(L.trim,ts);
+var tb=document.createElement("table");tb.className="teachers grd";
+var inputs=SUBJ.map(function(s){var r=tb.insertRow();r.insertCell().textContent=s[en?1:0];var inp=document.createElement("input");inp.type="number";inp.min="0";inp.max="20";inp.step="0.5";inp.disabled=!t.edit;inp.setAttribute("aria-label",s[en?1:0]);r.insertCell().appendChild(inp);return inp});
+f.appendChild(tb);
+function fill(){var g=grades[ks.value+"-"+ts.value],k=all[+ks.value];inputs.forEach(function(inp,i){inp.value=(g&&g[i]!=null)?String(g[i]):"";inp.disabled=!t.edit||!t.as.some(function(a){return a.cls===k.cls&&(a.s<0||a.s===i)})})}
+ks.addEventListener("change",fill);ts.addEventListener("change",fill);fill();
+var m=document.createElement("p");m.className="msg";m.setAttribute("role","status");m.hidden=true;
+if(t.edit){
+var b=document.createElement("button");b.type="submit";b.className="btn main";b.textContent=L.te_save;f.appendChild(b);
+f.addEventListener("submit",function(ev){
+ev.preventDefault();
+var key=ks.value+"-"+ts.value,old=grades[key]||[],bad=false,v=inputs.map(function(inp,i){if(inp.disabled)return old[i]==null?null:old[i];var x=Number(inp.value);if(inp.value===""||isNaN(x)||x<0||x>20)bad=true;return x});
+if(bad){m.textContent=L.te_bad;m.hidden=false;return}
+grades[key]=v;m.textContent=L.te_saved;m.hidden=false;renderNotes();
+});
+}else{m.textContent=L.te_readonly;m.hidden=false}
+box.appendChild(f);box.appendChild(m);
+});
+}
+function levelOf(c){for(var i=0;i<CLASSES.length;i++)if(CLASSES[i][1].indexOf(c)>=0)return CLASSES[i][0];return ""}
+function renderAssign(){
+var en=document.documentElement.lang==="en",L=T[en?"en":"fr"];
+var st=document.getElementById("as-t"),sc=document.getElementById("as-c"),ss=document.getElementById("as-s"),ul=document.getElementById("as-list"),kt=st.value;
+st.textContent="";staff.forEach(function(t,i){var o=document.createElement("option");o.value=String(i);o.textContent=t.name;st.appendChild(o)});st.value=kt;
+if(!sc.options.length)CLASSES.forEach(function(g){g[1].forEach(function(c){var o=document.createElement("option");o.value=c;o.textContent=c;sc.appendChild(o)})});
+ss.textContent="";SUBJ.forEach(function(s,i){var o=document.createElement("option");o.value=String(i);o.textContent=s[en?1:0];ss.appendChild(o)});
+document.getElementById("as-s-l").hidden=levelOf(sc.value)!=="g_col";
+ul.textContent="";
+staff.forEach(function(t){t.as.forEach(function(a,j){var li=document.createElement("li");li.textContent=t.name+" : "+a.cls+" — "+(a.s<0?L.as_all:SUBJ[a.s][en?1:0])+" ";var b=document.createElement("button");b.type="button";b.className="rm";b.textContent=L.t_remove;b.addEventListener("click",function(){t.as.splice(j,1);renderAssign();renderWork()});li.appendChild(b);ul.appendChild(li)})});
+}
+document.getElementById("as-c").addEventListener("change",renderAssign);
+document.getElementById("as-form").addEventListener("submit",function(ev){
+ev.preventDefault();
+var t=staff[+document.getElementById("as-t").value],c=document.getElementById("as-c").value,col=levelOf(c)==="g_col",s=col?+document.getElementById("as-s").value:-1;
+if(!t){say("as-msg","te_nostaff");return}
+if(staff.some(function(u){return u.as.some(function(a){return a.cls===c&&a.s===s})})){say("as-msg","as_dup");return}
+t.as.push({cls:c,s:s});say("as-msg","ok");renderAssign();renderWork();
+});
+/* Mode démonstration : les comptes enseignants sont gardés en mémoire. En ligne, les mots de passe personnels seront stockés chiffrés (hachés) côté serveur, jamais dans la page. */
+document.getElementById("acct-form").addEventListener("submit",function(ev){
+ev.preventDefault();
+var d={};new FormData(ev.target).forEach(function(v,k){d[k]=String(v).trim()});
+var u=staff.filter(function(t){return t.email.toLowerCase()===d.email.toLowerCase()&&t.pwd===d.apwd})[0];
+if(!u){say("acct-msg","te_bad_login");return}
+meUser=u;ev.target.reset();document.getElementById("acct-msg").hidden=true;renderWork();
+});
+document.getElementById("pwd-form").addEventListener("submit",function(ev){
+ev.preventDefault();
+var v=String(new FormData(ev.target).get("pwd")||"").trim();
+if(v.length<8){say("pwd-msg","err_short");return}
+teacherPwd=v;unlocked=false;meUser=null;ev.target.reset();say("pwd-msg","pwd_ok");renderTeacher();
+});
+document.getElementById("lock-form").addEventListener("submit",function(ev){
+ev.preventDefault();
+var v=String(new FormData(ev.target).get("pwd")||"");
+if(!teacherPwd){say("lock-msg","te_nopwd");return}
+if(v!==teacherPwd){say("lock-msg","te_wrong");return}
+unlocked=true;ev.target.reset();document.getElementById("lock-msg").hidden=true;renderTeacher();
+});
+/* Mode démonstration : le rôle se choisit en bas de page. En ligne, le rôle viendra du compte connecté et le serveur devra refuser l’accès aux sections Direction et Enseignants aux parents (masquer un lien ne protège rien). */
+var role="parent";
+function allowed(h){
+if(h==="direction")return role==="director";
+if(h==="enseignants")return role!=="parent";
+return true;
+}
+function applyRole(){
+document.getElementById("cls-block").hidden=role==="parent";
+document.querySelector('a[href="#direction"]').hidden=role!=="director";
+document.querySelector('a[href="#enseignants"]').hidden=role==="parent";
+}
+document.getElementById("role-select").addEventListener("change",function(ev){
+role=ev.target.value;unlocked=false;meUser=null;applyRole();renderTeacher();location.hash=role==="director"?"#direction":role==="teacher"?"#enseignants":"#connexion";route();
+});
+applyRole();
+function route(){
+var h=location.hash.slice(1),blocked=!allowed(h);if(blocked)h="";var auth=h==="connexion"||h==="inscription"||h==="enfants"||h==="notes"||h==="direction"||h==="enseignants";
+document.body.classList.toggle("authview",auth);
+document.getElementById("home").hidden=auth;
+document.getElementById("connexion").hidden=h!=="connexion";
+document.getElementById("inscription").hidden=h!=="inscription";
+document.getElementById("enfants").hidden=h!=="enfants";
+document.getElementById("notes").hidden=h!=="notes";
+document.getElementById("direction").hidden=h!=="direction";
+document.getElementById("enseignants").hidden=h!=="enseignants";
+document.getElementById("deny-msg").hidden=!blocked;
+if(auth||!h||h==="top"){window.scrollTo(0,0)}else{var t=document.getElementById(h);if(t)t.scrollIntoView()}
+}
+window.addEventListener("hashchange",route);
+route();
+var start="fr";
+try{start=localStorage.getItem("lang")||(navigator.language||"fr").slice(0,2)}catch(e){}
+setLang(start==="en"?"en":"fr");
+</script>
+</body>
+</html>
